@@ -9,56 +9,45 @@ const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
   const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
-    // Elegant quick reveal (1.2s total)
     const exitTimer = setTimeout(() => {
       setIsExiting(true);
-      setTimeout(onLoadingComplete, 400);
-    }, 1200);
+      setTimeout(onLoadingComplete, 320);
+    }, 850);
 
     return () => clearTimeout(exitTimer);
   }, [onLoadingComplete]);
 
   const handleDismiss = () => {
     setIsExiting(true);
-    setTimeout(onLoadingComplete, 200);
+    setTimeout(onLoadingComplete, 180);
   };
 
   return (
     <div
       onClick={handleDismiss}
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background cursor-pointer select-none transition-all duration-400 ${
-        isExiting ? "opacity-0 pointer-events-none scale-[1.02]" : "opacity-100"
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background cursor-pointer select-none transition-opacity duration-300 ${
+        isExiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <div className="relative flex flex-col items-center max-w-sm px-6 text-center">
-        {/* Logo with clean fade/scale */}
-        <div className="relative mb-6">
-          <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full" />
-          <img
-            src={logo}
-            alt="Brand यात्रा"
-            className="w-20 h-20 sm:w-24 sm:h-24 object-contain relative z-10 animate-fade-in"
-          />
-        </div>
+      <div className="flex flex-col items-center max-w-xs px-6 text-center space-y-5">
+        <img
+          src={logo}
+          alt="Brandयात्रा"
+          className="w-16 h-16 sm:w-20 sm:h-20 object-contain"
+        />
 
-        {/* Brand identity */}
-        <div className="space-y-2">
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-poppins">
+        <div className="space-y-1">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground font-display">
             Brand<span className="text-primary">यात्रा</span>
           </h2>
-          <p className="text-xs text-muted-foreground uppercase tracking-widest font-medium">
-            Performance & Brand Architecture
+          <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.18em]">
+            Growth & Brand Engineering
           </p>
         </div>
 
-        {/* Minimalist pulse line */}
-        <div className="w-32 h-[2px] bg-muted rounded-full overflow-hidden mt-6 relative">
-          <div className="h-full bg-primary rounded-full animate-[shimmer_1.2s_infinite] w-full" />
+        <div className="w-32 h-[2px] bg-border rounded-full overflow-hidden">
+          <div className="h-full bg-primary rounded-full animate-shimmer w-1/2" />
         </div>
-
-        <span className="text-[10px] text-muted-foreground/60 mt-4 tracking-wide">
-          Click anywhere to skip
-        </span>
       </div>
     </div>
   );

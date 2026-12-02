@@ -1,192 +1,146 @@
-import { ShieldCheck, Award, CheckCircle2, Lock, Flame, TrendingUp, Sparkles, Rocket } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
+import { ShieldCheck, Award, CheckCircle2, Lock, Flame, TrendingUp, Rocket } from "lucide-react";
+import AnimatedNumber from "./ui/AnimatedNumber";
+import TiltCard3D from "./ui/TiltCard3D";
 
 const impactStats = [
   {
-    metric: '₹10Cr+',
-    label: 'Profitable Ad Spend Managed',
-    sub: 'Meta, Google & YouTube Performance Ads',
+    value: 10,
+    prefix: "₹",
+    suffix: "Cr+",
+    decimals: 0,
+    label: "Ad Spend Managed",
+    detail: "Meta, Google Search, Shopping, and YouTube campaigns audited weekly.",
     icon: Flame,
-    color: 'from-orange-500 via-amber-500 to-red-500',
-    glow: 'rgba(249, 115, 22, 0.35)',
-    badge: 'Proven Scale',
-    beacon: 'bg-orange-400'
   },
   {
-    metric: '3.8x',
-    label: 'Average Blended ROAS',
-    sub: 'Performance marketing with strict unit economics',
+    value: 3.8,
+    prefix: "",
+    suffix: "x",
+    decimals: 1,
+    label: "Blended ROAS",
+    detail: "Measured against real net revenue and unit margins, not gross clicks.",
     icon: TrendingUp,
-    color: 'from-emerald-400 via-teal-500 to-cyan-500',
-    glow: 'rgba(16, 185, 129, 0.35)',
-    badge: 'High-Yield',
-    beacon: 'bg-emerald-400'
   },
   {
-    metric: '150+',
-    label: 'High-Growth Brands Scaled',
-    sub: 'Websites, Digital Funnels & Automation',
+    value: 150,
+    prefix: "",
+    suffix: "+",
+    decimals: 0,
+    label: "Brands Scaled",
+    detail: "D2C stores, B2B SaaS teams, and local service businesses across India.",
     icon: Rocket,
-    color: 'from-purple-500 via-pink-500 to-indigo-500',
-    glow: 'rgba(168, 85, 247, 0.35)',
-    badge: 'Global Scale',
-    beacon: 'bg-purple-400'
   },
   {
-    metric: '98%',
-    label: 'Client Sprint Retention',
-    sub: 'Agile sprints & dedicated in-house engineering squad',
+    value: 98,
+    prefix: "",
+    suffix: "%",
+    decimals: 0,
+    label: "6-Month Retention",
+    detail: "Clients stay for results and direct founder-level execution.",
     icon: ShieldCheck,
-    color: 'from-cyan-400 via-blue-500 to-indigo-500',
-    glow: 'rgba(6, 182, 212, 0.35)',
-    badge: 'Long-Term',
-    beacon: 'bg-cyan-400'
-  }
+  },
 ];
 
 const credentials = [
-  {
-    title: 'Google Premier Certified',
-    subtitle: 'Search, Shopping & YouTube Ads',
-    icon: Award,
-    badgeColor: 'border-amber-500/30 text-amber-400'
-  },
-  {
-    title: 'Meta Media Certified',
-    subtitle: 'Advanced Performance Buying & CAPI',
-    icon: Flame,
-    badgeColor: 'border-blue-500/30 text-blue-400'
-  },
-  {
-    title: 'Shopify Partner Agency',
-    subtitle: 'High-Converting E-Commerce Funnels',
-    icon: CheckCircle2,
-    badgeColor: 'border-emerald-500/30 text-emerald-400'
-  },
-  {
-    title: 'HubSpot & AI Workflows',
-    subtitle: 'Automated CRM & WhatsApp Ops',
-    icon: ShieldCheck,
-    badgeColor: 'border-orange-500/30 text-orange-400'
-  },
-  {
-    title: '100% IP & Source Ownership',
-    subtitle: 'Zero Vendor Lock-In Guarantee',
-    icon: Lock,
-    badgeColor: 'border-purple-500/30 text-purple-400'
-  }
+  { title: "Google Ads Certified", sub: "Search, Shopping & YouTube", icon: Award },
+  { title: "Meta Media Buying", sub: "CAPI & Creative Testing", icon: Flame },
+  { title: "Shopify Partner", sub: "CRO & Store Architecture", icon: CheckCircle2 },
+  { title: "HubSpot & WhatsApp Ops", sub: "Automated Lead Routing", icon: ShieldCheck },
+  { title: "100% IP Ownership", sub: "Code, Ad Accounts & Data Yours", icon: Lock },
 ];
 
 const TrustBadges = () => {
   return (
-    <section className="py-14 sm:py-20 relative overflow-hidden bg-gradient-to-b from-background/90 via-card/40 to-background/90 border-y border-white/[0.08]">
-      {/* Background Luminous Ambient Glows */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-orange-500/10 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-10 sm:mb-14">
-          <div className="clay-badge inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary shadow-md">
-            <Sparkles className="w-3.5 h-3.5 text-orange-400 animate-pulse" />
-            <span>3D Proven Performance Engine</span>
+    <section className="py-16 sm:py-24 border-b border-border bg-background relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+        >
+          <div className="space-y-3 max-w-2xl">
+            <span className="studio-eyebrow">01 · Track Record</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-foreground">
+              Every rupee tracked from{" "}
+              <span className="font-editorial text-primary font-normal text-[1.1em]">
+                impression
+              </span>{" "}
+              to invoice.
+            </h2>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-poppins tracking-tight text-foreground">
-            Numbers That Speak. <span className="text-gradient">Results That Scale.</span>
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground font-light max-w-xl mx-auto">
-            We don't do vanity metrics. Every rupee and hour invested is tracked directly to conversion velocity, ROAS, and enterprise valuation.
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
+            Our reporting connects ad spend directly to conversions, CAC, and repeat purchases—with full ownership of every ad account and codebase.
           </p>
-        </div>
+        </motion.div>
 
-        {/* 4 Puffy 3D Claymorphic Stat Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto mb-12 sm:mb-16">
-          {impactStats.map((item, index) => {
+        {/* 4-column 3D Tilt Metric Bento */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          {impactStats.map((item, idx) => {
             const Icon = item.icon;
             return (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                className="clay-stat-card p-6 relative overflow-hidden group flex flex-col justify-between"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
               >
-                {/* Top specular glow line */}
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.color} opacity-80 group-hover:opacity-100 transition-opacity`} />
-                
-                {/* Radial ambient spotlight */}
-                <div 
-                  className="absolute -top-12 -right-12 w-28 h-28 rounded-full blur-2xl opacity-0 group-hover:opacity-40 transition-opacity pointer-events-none"
-                  style={{ background: item.glow }}
-                />
-
-                <div className="space-y-4">
-                  {/* Card Header: 3D Clay Icon Bubble + Clay Badge */}
-                  <div className="flex items-center justify-between">
-                    <div className={`clay-icon-bubble w-12 h-12 bg-gradient-to-br ${item.color} p-[1px] flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                      <div className="w-full h-full rounded-[19px] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center">
-                        <Icon className="w-6 h-6 text-white drop-shadow-[0_2px_6px_rgba(255,255,255,0.4)]" />
+                <TiltCard3D tiltStrength={6} className="p-6 sm:p-7 h-full">
+                  <div className="flex flex-col justify-between h-full space-y-6">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                        {item.label}
+                      </span>
+                      <div className="w-8 h-8 rounded-lg border border-border bg-muted/60 flex items-center justify-center text-primary">
+                        <Icon className="w-4 h-4" />
                       </div>
                     </div>
-
-                    <div className="clay-badge px-2.5 py-1 text-[10px] font-bold text-muted-foreground flex items-center gap-1.5 border border-white/10">
-                      <span className={`w-1.5 h-1.5 rounded-full ${item.beacon} animate-ping`} />
-                      <span>{item.badge}</span>
+                    <div>
+                      <p className="font-mono text-3xl sm:text-4xl font-bold text-foreground tabular-nums">
+                        <AnimatedNumber
+                          value={item.value}
+                          prefix={item.prefix}
+                          suffix={item.suffix}
+                          decimals={item.decimals}
+                          formatLocale={false}
+                        />
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                        {item.detail}
+                      </p>
                     </div>
                   </div>
-
-                  {/* Big 3D Metric Typography */}
-                  <div className="space-y-1">
-                    <h3 className="text-3xl sm:text-4xl font-black font-poppins text-foreground tracking-tight group-hover:text-primary transition-colors">
-                      {item.metric}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-bold text-gradient">
-                      {item.label}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-white/[0.08]">
-                  <p className="text-[11px] text-muted-foreground font-light leading-relaxed">
-                    {item.sub}
-                  </p>
-                </div>
+                </TiltCard3D>
               </motion.div>
             );
           })}
         </div>
 
-        {/* Accredited Partner Horizontal Strip with Puffy Clay Badges */}
-        <div className="glass-card-3d p-4 sm:p-5 rounded-2xl border border-white/10 max-w-5xl mx-auto shadow-xl">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 items-center">
-            {credentials.map((cred, index) => {
-              const Icon = cred.icon;
-              return (
-                <div
-                  key={index}
-                  className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-colors group cursor-default"
-                >
-                  <div className={`w-8 h-8 rounded-lg bg-white/[0.06] border ${cred.badgeColor} flex items-center justify-center flex-shrink-0 shadow-inner group-hover:scale-105 transition-transform`}>
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-foreground/90 truncate group-hover:text-primary transition-colors">
-                      {cred.title}
-                    </p>
-                    <p className="text-[10px] text-muted-foreground truncate">
-                      {cred.subtitle}
-                    </p>
-                  </div>
+        {/* Accreditations Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {credentials.map((cred, idx) => {
+            const Icon = cred.icon;
+            return (
+              <motion.div
+                key={cred.title}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 transition-colors flex items-start gap-3"
+              >
+                <Icon className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-bold text-foreground">{cred.title}</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">{cred.sub}</p>
                 </div>
-              );
-            })}
-          </div>
+              </motion.div>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

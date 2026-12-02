@@ -2,7 +2,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, CheckCircle2, MapPin, Briefcase, Clock, Send, HeartHandshake, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, MapPin, Clock, Send, HeartHandshake, ShieldCheck, Zap } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -113,11 +113,8 @@ const Careers = () => {
         <section className="py-16 sm:py-24 border-b border-border/60 bg-muted/20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold text-primary uppercase tracking-wide">
-                <Sparkles className="w-3.5 h-3.5" />
-                Join Our Core Team
-              </div>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-poppins tracking-tight text-foreground">
+              <span className="studio-eyebrow">Join the Core Squad</span>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold font-display tracking-tight text-foreground">
                 Do the best work of your career with ambitious brands.
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -182,7 +179,7 @@ const Careers = () => {
                 </p>
               </div>
               <div className="text-xs text-muted-foreground">
-                Don't see your role? Email us directly at <a href="mailto:careers@brandyatra.com" className="text-primary font-semibold underline">careers@brandyatra.com</a>
+                Don't see your role? Email us directly at <a href="mailto:hello.brandyatra@gmail.com" className="text-primary font-semibold underline">hello.brandyatra@gmail.com</a>
               </div>
             </div>
 

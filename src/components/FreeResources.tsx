@@ -53,7 +53,7 @@ const resourcesList: ResourceItem[] = [
     category: 'Performance Audit',
     format: 'Interactive Sheet',
     readTime: 'Quick Audit Tool',
-    description: 'A comprehensive checklist to identify hidden budget leaks, tracking errors, and creative fatigue in 20 minutes.',
+    description: 'A thorough checklist to identify hidden budget leaks, tracking errors, and creative fatigue in 20 minutes.',
     highlights: [
       'Conversions API (CAPI) and GA4 event tracking verification',
       'Creative diversity scorecard (static vs motion vs founder-led)',

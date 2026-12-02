@@ -1,60 +1,40 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Calendar, Clock, User, Share2, Bookmark } from "lucide-react";
+import { ArrowLeft, Calendar, User, Share2, Bookmark } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import FadeIn from "@/components/FadeIn";
-
-// Mock data - in a real app this would come from an API or CMS
-const blogPosts = [
-    {
-        title: "Instagram Reels vs Stories: Which Drives More Engagement in 2025?",
-        excerpt: "Deep dive into the latest Instagram algorithm changes and how Indian brands can leverage short-form video content to maximize reach and conversions. Learn the winning strategies from top performers.",
-        author: "Priya Sharma",
-        date: "Jan 15, 2025",
-        readTime: "8 min read",
-        image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop",
-        category: "Social Media",
-        slug: "instagram-reels-vs-stories-2025",
-        content: `
-      <p class="mb-6">The landscape of social media marketing in India is evolving rapidly, and Instagram remains at the forefront of this revolution. As we step into 2025, the battle between Reels and Stories for engagement supremacy continues to intensify.</p>
-      
-      <h2 class="text-2xl font-bold mb-4 mt-8">The Rise of Reels in India</h2>
-      <p class="mb-6">Since the ban of TikTok, Instagram Reels has become the de facto short-form video platform for millions of Indians. The algorithm now heavily favors original video content, giving Reels a significant reach advantage over static posts and even Stories.</p>
-      
-      <h2 class="text-2xl font-bold mb-4 mt-8">Stories: The Retention King</h2>
-      <p class="mb-6">While Reels are excellent for discovery and reaching new audiences, Stories remain the champion of retention. They allow brands to maintain a daily connection with their existing followers through interactive stickers, polls, and behind-the-scenes content.</p>
-      
-      <h2 class="text-2xl font-bold mb-4 mt-8">The Verdict for 2025</h2>
-      <p class="mb-6">For Indian brands looking to grow, a hybrid strategy is essential. Use Reels to cast a wide net and attract new followers, then use Stories to nurture that audience and drive conversions. The data shows that accounts posting 4-5 Reels per week see a 300% higher reach compared to those relying solely on static posts.</p>
-    `
-    },
-    {
-        title: "The AI Revolution in Digital Marketing: Tools Every Startup Needs",
-        excerpt: "Discover how artificial intelligence is transforming marketing automation, content creation, and customer targeting. We break down the best AI tools that won't break your startup budget.",
-        author: "Arjun Mehta",
-        date: "Jan 12, 2025",
-        readTime: "10 min read",
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop",
-        category: "AI & Tech",
-        slug: "ai-revolution-digital-marketing",
-        content: `
-      <p class="mb-6">Artificial Intelligence is no longer a futuristic concept; it's the present reality of digital marketing. For startups in India, leveraging AI tools can be the great equalizer, allowing small teams to compete with industry giants.</p>
-      
-      <h2 class="text-2xl font-bold mb-4 mt-8">Content Creation on Autopilot</h2>
-      <p class="mb-6">Tools like ChatGPT and Jasper have revolutionized copywriting, but the real magic happens when you combine them with human creativity. AI can generate ideas, outlines, and first drafts, saving hours of time.</p>
-      
-      <h2 class="text-2xl font-bold mb-4 mt-8">Predictive Analytics</h2>
-      <p class="mb-6">AI-driven analytics platforms can now predict customer behavior with frightening accuracy. By analyzing past purchase data, these tools can tell you exactly when a customer is most likely to buy again.</p>
-    `
-    },
-    // Add other posts here with similar structure...
-];
+import { blogPosts } from "@/data/blogPosts";
+import { toast } from "sonner";
 
 const BlogPost = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
+    const [isBookmarked, setIsBookmarked] = useState(false);
     const post = blogPosts.find(p => p.slug === slug);
+
+    const handleShare = async () => {
+        const url = window.location.href;
+        if (navigator.share && post) {
+            try {
+                await navigator.share({ title: post.title, url });
+                return;
+            } catch {
+                // Fall back to clipboard copy if share is dismissed or unavailable
+            }
+        }
+        await navigator.clipboard.writeText(url);
+        toast.success("Article link copied to clipboard");
+    };
+
+    const handleBookmark = () => {
+        setIsBookmarked((prev) => {
+            const next = !prev;
+            toast.success(next ? "Saved to your reading list" : "Removed from saved articles");
+            return next;
+        });
+    };
 
     if (!post) {
         return (
@@ -110,10 +90,22 @@ const BlogPost = () => {
                                     </div>
                                 </div>
                                 <div className="flex gap-2">
-                                    <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/10">
-                                        <Bookmark className="w-5 h-5" />
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        aria-label="Bookmark article"
+                                        onClick={handleBookmark}
+                                        className="rounded-full hover:bg-primary/10"
+                                    >
+                                        <Bookmark className={`w-5 h-5 ${isBookmarked ? "fill-primary text-primary" : ""}`} />
                                     </Button>
-                                    <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/10">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        aria-label="Share article"
+                                        onClick={handleShare}
+                                        className="rounded-full hover:bg-primary/10"
+                                    >
                                         <Share2 className="w-5 h-5" />
                                     </Button>
                                 </div>

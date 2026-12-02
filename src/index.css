@@ -2,12 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth scrolling globally */
 html {
   scroll-behavior: smooth;
 }
 
-/* Hide scrollbar for horizontal scroll while keeping functionality */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -17,9 +15,8 @@ html {
   scrollbar-width: none;
 }
 
-/* Custom scrollbar styling — luminous cyan/violet accent */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -27,139 +24,98 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, hsl(262 90% 66% / 0.5), hsl(28 100% 55% / 0.5));
-  border-radius: 10px;
+  background: hsl(var(--border));
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, hsl(262 90% 66% / 0.8), hsl(28 100% 55% / 0.8));
+  background: hsl(var(--primary) / 0.7);
 }
 
-/* Firefox custom scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(262 90% 66% / 0.4) transparent;
-}
-
-/* Custom text selection color */
 ::selection {
-  background: hsl(262 90% 66% / 0.35);
-  color: #ffffff;
-}
-::-moz-selection {
-  background: hsl(262 90% 66% / 0.35);
-  color: #ffffff;
+  background: hsl(var(--primary) / 0.25);
+  color: hsl(var(--foreground));
 }
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
 @layer base {
   :root {
-    /* Light mode variables */
-    --background: 230 30% 98%;
-    --foreground: 230 40% 10%;
+    --background: 40 20% 98%;
+    --foreground: 240 10% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 230 40% 10%;
+    --card-foreground: 240 10% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 230 40% 10%;
+    --popover-foreground: 240 10% 7%;
 
-    --primary: 262 90% 60%;
+    --primary: 16 92% 48%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 230 25% 94%;
-    --secondary-foreground: 230 40% 15%;
+    --secondary: 240 5% 94%;
+    --secondary-foreground: 240 10% 12%;
 
-    --muted: 230 20% 93%;
-    --muted-foreground: 230 15% 45%;
+    --muted: 240 5% 93%;
+    --muted-foreground: 240 5% 42%;
 
-    --accent: 26 100% 52%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 240 5% 92%;
+    --accent-foreground: 240 10% 10%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 20% 88%;
-    --input: 230 20% 88%;
-    --ring: 262 90% 60%;
+    --border: 240 6% 88%;
+    --input: 240 6% 88%;
+    --ring: 16 92% 48%;
 
-    --radius: 1rem;
+    --radius: 0.75rem;
 
-    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 35%, #ec4899 65%, #ff781f 100%);
-    --gradient-accent: linear-gradient(135deg, #ff781f 0%, #ec4899 100%);
-    --gradient-fire: linear-gradient(135deg, #ff781f 0%, #ff3d71 50%, #7928ca 100%);
-    --gradient-cyber: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.4);
-    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
-
-    --glow-primary: 0 0 35px hsl(262 90% 60% / 0.25);
-    --glow-accent: 0 0 35px hsl(26 100% 52% / 0.25);
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 240 6% 10%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 240 5% 94%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-ring: 16 92% 48%;
   }
 
   .dark {
-    /* Luminous Cosmic Navy Base - Rich, vibrant, comfortable on eyes (Not muddy black) */
-    --background: 230 30% 12%;
-    --foreground: 220 25% 96%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 96%;
 
-    /* Glass card luminous translucent fill */
-    --card: 230 25% 17%;
-    --card-foreground: 220 25% 96%;
+    --card: 240 7% 7.5%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 230 28% 18%;
-    --popover-foreground: 220 25% 96%;
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 96%;
 
-    /* Electric Violet & Sunset Orange matching the 3D logo */
-    --primary: 262 92% 67%;
+    --primary: 16 95% 56%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 230 22% 22%;
-    --secondary-foreground: 220 25% 96%;
+    --secondary: 240 6% 13%;
+    --secondary-foreground: 0 0% 96%;
 
-    --muted: 230 20% 19%;
-    --muted-foreground: 225 22% 76%;
+    --muted: 240 6% 11%;
+    --muted-foreground: 240 5% 63%;
 
-    --accent: 28 100% 56%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 240 6% 14%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 78% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 20% 25%;
-    --input: 230 20% 23%;
-    --ring: 262 92% 67%;
+    --border: 240 5% 16%;
+    --input: 240 5% 16%;
+    --ring: 16 95% 56%;
 
-    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 35%, #ec4899 70%, #ff781f 100%);
-    --gradient-accent: linear-gradient(135deg, #ff781f 0%, #ec4899 50%, #8b5cf6 100%);
-    --gradient-fire: linear-gradient(135deg, #ff781f 0%, #ff3d71 50%, #7928ca 100%);
-    --gradient-cyber: linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #8b5cf6 100%);
-
-    /* 3D Glassmorphism tokens — radiant & crisp */
-    --glass-bg: rgba(30, 37, 62, 0.68);
-    --glass-border: rgba(255, 255, 255, 0.18);
-    --shadow-glass: 0 20px 50px -10px rgba(0, 0, 0, 0.5), 0 0 35px rgba(139, 92, 246, 0.15);
-
-    --glow-primary: 0 0 50px rgba(139, 92, 246, 0.4);
-    --glow-accent: 0 0 50px rgba(255, 120, 31, 0.4);
-
-    --sidebar-background: 230 28% 14%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 240 8% 6%;
+    --sidebar-foreground: 240 5% 94%;
+    --sidebar-primary: 16 95% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 230 22% 20%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 230 20% 22%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 240 6% 12%;
+    --sidebar-accent-foreground: 240 5% 94%;
+    --sidebar-border: 240 5% 15%;
+    --sidebar-ring: 16 95% 56%;
   }
 }
 
@@ -172,185 +128,73 @@ html {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     letter-spacing: -0.011em;
-    background-color: hsl(var(--background));
-    background-image: 
-      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(255, 120, 31, 0.12) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(168, 85, 247, 0.08) 0px, transparent 60%),
-      radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.1) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%);
-    background-attachment: fixed;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
   }
 }
 
 @layer utilities {
-  /* 3D Glassmorphism Cards */
-  .glass-card-3d {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 100%);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.25),
-      0 20px 40px -15px rgba(0, 0, 0, 0.65),
-      0 0 25px rgba(139, 92, 246, 0.08);
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  .studio-grid-bg {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 
-  .glass-card-3d:hover {
-    transform: translateY(-6px) scale(1.01);
-    border-color: rgba(168, 85, 247, 0.45);
-    box-shadow: 
-      inset 0 1px 2px 0 rgba(255, 255, 255, 0.4),
-      0 30px 60px -15px rgba(0, 0, 0, 0.8),
-      0 0 40px rgba(139, 92, 246, 0.25),
-      0 0 60px rgba(255, 120, 31, 0.15);
+  .studio-dot-bg {
+    background-image: radial-gradient(hsl(var(--border) / 0.8) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
-  /* Universal glass effect */
-  .glass-effect {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid var(--glass-border);
-    box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
-      var(--shadow-glass);
+  .studio-card {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  /* 3D Specular reflection */
-  .specular-border {
-    position: relative;
-  }
-  .specular-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.03) 40%, rgba(139, 92, 246, 0.4) 100%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  .studio-card:hover {
+    border-color: hsl(var(--foreground) / 0.24);
   }
 
-  /* High impact 3D gradient button */
-  .btn-3d-gradient {
-    background: linear-gradient(135deg, #6366f1 0%, #a855f7 35%, #ec4899 70%, #ff781f 100%);
-    position: relative;
-    box-shadow: 
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.45),
-      0 12px 28px -6px rgba(168, 85, 247, 0.5),
-      0 4px 12px rgba(255, 120, 31, 0.3);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  .studio-eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground;
   }
 
-  .btn-3d-gradient:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 
-      inset 0 1px 2px 0 rgba(255, 255, 255, 0.6),
-      0 18px 36px -6px rgba(168, 85, 247, 0.7),
-      0 8px 20px rgba(255, 120, 31, 0.45);
+  .studio-accent-text {
+    color: hsl(var(--primary));
   }
 
-  /* 3D Glass Pill Badge */
-  .glass-pill-3d {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.3),
-      0 8px 20px -5px rgba(0, 0, 0, 0.4),
-      0 0 15px rgba(139, 92, 246, 0.15);
+  .font-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
-  /* Text Gradients */
-  .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  .text-gradient-fire {
-    background: var(--gradient-fire);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .btn-studio-primary {
+    @apply bg-primary text-primary-foreground font-semibold transition-all duration-200;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
 
-  .text-gradient-cyber {
-    background: var(--gradient-cyber);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .btn-studio-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
   }
 
-  /* Glowing utility effects */
-  .glow-primary {
-    box-shadow: var(--glow-primary);
-  }
-
-  .glow-accent {
-    box-shadow: var(--glow-accent);
-  }
-
-  .glow-box-3d {
-    box-shadow: 
-      0 0 0 1px rgba(255, 255, 255, 0.12),
-      0 15px 35px -5px rgba(0, 0, 0, 0.7),
-      0 0 35px rgba(139, 92, 246, 0.25);
-  }
-
-  /* 3D perspective transforms */
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-
-  .rotate-y-12 {
-    transform: rotateY(12deg);
-  }
-
-  .transform-gpu {
-    transform: translateZ(0);
-    will-change: transform;
-  }
-
-  /* Shimmer animation */
-  @keyframes shimmer {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(100%);
-    }
-  }
-
-  .animate-shimmer {
-    animation: shimmer 2.5s infinite;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-12px) rotate(0.5deg);
-    }
+  .btn-studio-primary:active {
+    transform: translateY(0);
   }
 
   .animate-marquee {
-    animation: marquee 30s linear infinite;
+    animation: marquee 36s linear infinite;
   }
 
   @keyframes marquee {
@@ -362,203 +206,16 @@ html {
     }
   }
 
-  /* =========================================================
-     NEUMORPHISM (Soft Extrusion & Recessed Wells)
-     ========================================================= */
-  .neumorphic-well {
-    background: rgba(12, 14, 28, 0.65);
-    box-shadow: 
-      inset 3px 3px 6px rgba(0, 0, 0, 0.7),
-      inset -2px -2px 5px rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
   }
 
-  .neumorphic-well:focus-within {
-    box-shadow: 
-      inset 3px 3px 6px rgba(0, 0, 0, 0.8),
-      inset -2px -2px 5px rgba(255, 255, 255, 0.08),
-      0 0 16px -2px hsl(var(--primary) / 0.3);
-    border-color: hsl(var(--primary) / 0.5);
-  }
-
-  .neumorphic-extruded {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%), #0e1224;
-    box-shadow: 
-      6px 6px 16px rgba(0, 0, 0, 0.6),
-      -4px -4px 12px rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.25s ease;
-  }
-
-  .neumorphic-extruded:hover {
-    box-shadow: 
-      8px 8px 20px rgba(0, 0, 0, 0.7),
-      -5px -5px 14px rgba(255, 255, 255, 0.06);
-    transform: translateY(-2px);
-  }
-
-  .neumorphic-extruded:active {
-    box-shadow: 
-      inset 3px 3px 6px rgba(0, 0, 0, 0.7),
-      inset -2px -2px 5px rgba(255, 255, 255, 0.05);
-    transform: translateY(1px);
-  }
-
-  /* =========================================================
-     CLAYMORPHISM (Puffy 3D Rounded Inflated Tactility)
-     ========================================================= */
-  .clay-card {
-    border-radius: 1.5rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%), #111528;
-    box-shadow: 
-      0 20px 40px -10px rgba(0, 0, 0, 0.6),
-      inset -4px -4px 8px rgba(0, 0, 0, 0.4),
-      inset 4px 4px 10px rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  .clay-badge {
-    border-radius: 9999px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 100%), #1a2035;
-    box-shadow: 
-      0 6px 14px rgba(0, 0, 0, 0.4),
-      inset -2px -2px 4px rgba(0, 0, 0, 0.35),
-      inset 2px 2px 4px rgba(255, 255, 255, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .clay-whatsapp {
-    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-    box-shadow: 
-      0 16px 32px -4px rgba(37, 211, 102, 0.45),
-      0 6px 12px rgba(0, 0, 0, 0.3),
-      inset -3px -4px 6px rgba(0, 0, 0, 0.3),
-      inset 3px 3px 6px rgba(255, 255, 255, 0.55);
-    border-radius: 9999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  .clay-whatsapp:hover {
-    transform: scale(1.08) translateY(-3px);
-    box-shadow: 
-      0 22px 40px -4px rgba(37, 211, 102, 0.6),
-      0 10px 18px rgba(0, 0, 0, 0.4),
-      inset -3px -4px 6px rgba(0, 0, 0, 0.25),
-      inset 3px 3px 8px rgba(255, 255, 255, 0.7);
-  }
-
-  .clay-whatsapp:active {
-    transform: scale(0.96) translateY(2px);
-    box-shadow: 
-      0 8px 16px rgba(37, 211, 102, 0.3),
-      inset -1px -2px 4px rgba(0, 0, 0, 0.4),
-      inset 2px 2px 4px rgba(255, 255, 255, 0.4);
-  }
-
-  /* 3D Claymorphic Inflated Cards for Stats & Metrics */
-  .clay-stat-card {
-    border-radius: 1.75rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%), #1a2038;
-    box-shadow: 
-      0 20px 45px -10px rgba(0, 0, 0, 0.45),
-      inset -4px -4px 10px rgba(0, 0, 0, 0.35),
-      inset 4px 4px 12px rgba(255, 255, 255, 0.25);
-    border: 1.5px solid rgba(255, 255, 255, 0.2);
-    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  .clay-stat-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 
-      0 30px 60px -10px rgba(0, 0, 0, 0.55),
-      inset -4px -4px 10px rgba(0, 0, 0, 0.3),
-      inset 4px 4px 14px rgba(255, 255, 255, 0.35);
-  }
-
-  .clay-icon-bubble {
-    border-radius: 1.25rem;
-    box-shadow: 
-      0 10px 22px -4px rgba(0, 0, 0, 0.4),
-      inset -3px -3px 6px rgba(0, 0, 0, 0.3),
-      inset 3px 3px 6px rgba(255, 255, 255, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-  }
-
-  /* =========================================================
-     SKEUOMORPHISM (Tactile Hardware, Metallic Chamfers & LEDs)
-     ========================================================= */
-  .skeuo-hardware-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%), #0a0d1b;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-      0 12px 32px -4px rgba(0, 0, 0, 0.8);
-    position: relative;
-  }
-
-  .skeuo-btn {
-    position: relative;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.25) 100%), var(--gradient-primary);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      inset 0 -2px 0 rgba(0, 0, 0, 0.45),
-      0 8px 18px -2px rgba(0, 0, 0, 0.6);
-    transition: all 0.15s ease-in-out;
-  }
-
-  .skeuo-btn:hover {
-    transform: translateY(-1.5px);
-    box-shadow: 
-      inset 0 1px 0 rgba(255, 255, 255, 0.8),
-      inset 0 -2px 0 rgba(0, 0, 0, 0.45),
-      0 12px 24px -2px rgba(0, 0, 0, 0.7);
-  }
-
-  .skeuo-btn:active {
-    transform: translateY(2px);
-    box-shadow: 
-      inset 0 2px 4px rgba(0, 0, 0, 0.6),
-      0 2px 6px rgba(0, 0, 0, 0.4);
-  }
-
-  .skeuo-btn-emerald {
-    position: relative;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0.3) 100%), #16a34a;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 
-      inset 0 1px 0 rgba(255, 255, 255, 0.75),
-      inset 0 -2px 0 rgba(0, 0, 0, 0.5),
-      0 8px 20px -2px rgba(22, 163, 74, 0.5);
-    transition: all 0.15s ease-in-out;
-  }
-
-  .skeuo-btn-emerald:hover {
-    transform: translateY(-1.5px);
-    box-shadow: 
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      inset 0 -2px 0 rgba(0, 0, 0, 0.5),
-      0 12px 28px -2px rgba(22, 163, 74, 0.65);
-  }
-
-  .skeuo-btn-emerald:active {
-    transform: translateY(2px);
-    box-shadow: 
-      inset 0 2px 4px rgba(0, 0, 0, 0.6),
-      0 2px 6px rgba(0, 0, 0, 0.4);
-  }
-
-  .skeuo-led-green {
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background: #22c55e;
-    box-shadow: 
-      inset 0 1px 1px rgba(255, 255, 255, 0.9),
-      0 0 8px #22c55e,
-      0 0 16px rgba(34, 197, 94, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+  .animate-shimmer {
+    animation: shimmer 1.2s ease-in-out infinite;
   }
 }

@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import NewsletterSection from "@/components/NewsletterSection";
-import { BookOpen, FileText, CheckCircle, Download, Lightbulb, Zap, Search, Sparkles } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -93,7 +93,7 @@ const Resources = () => {
     toast.success(`Access granted to "${item.title}"`, {
       description: "Sample framework file downloaded. Save a copy to your drive.",
     });
-    const sampleContent = `# ${item.title}\nCategory: ${item.category}\nRead Time: ${item.readTime}\n\nDescription:\n${item.description}\n\n---\nPublished freely by BrandYatra Digital (https://brandyatra.com)`;
+    const sampleContent = `# ${item.title}\nCategory: ${item.category}\nRead Time: ${item.readTime}\n\nDescription:\n${item.description}\n\n---\nPublished freely by BrandYatra Digital (https://www.brandyatra.online)`;
     const blob = new Blob([sampleContent], { type: "text/markdown;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -102,6 +102,7 @@ const Resources = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -113,11 +114,8 @@ const Resources = () => {
         <section className="py-16 sm:py-20 border-b border-border/60 bg-muted/20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs font-semibold text-primary uppercase tracking-wide">
-                <Sparkles className="w-3.5 h-3.5" />
-                Growth Knowledge Base
-              </div>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-poppins tracking-tight text-foreground">
+              <span className="studio-eyebrow">Growth Knowledge Base</span>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold font-display tracking-tight text-foreground">
                 Free marketing frameworks, templates & playbooks.
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">

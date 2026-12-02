@@ -18,7 +18,7 @@ const StructuredData = ({ type = 'Organization' }: StructuredDataProps) => {
       url: siteUrl,
       logo: `${siteUrl}/brandyatra-logo.png`,
       image: `${siteUrl}/brandyatra-logo.png`,
-      description: 'Transforming brands into digital journeys through creative marketing, automation, and strategic storytelling.',
+      description: 'Performance marketing, web engineering, SEO, and CRM automation for startups and modern brands in India.',
       foundingDate: '2024',
       founders: [
         {
@@ -34,7 +34,7 @@ const StructuredData = ({ type = 'Organization' }: StructuredDataProps) => {
       ],
       contactPoint: {
         '@type': 'ContactPoint',
-        email: 'jhasaurav562@gmail.com',
+        email: 'hello.brandyatra@gmail.com',
         contactType: 'Customer Service',
         availableLanguage: ['English', 'Hindi']
       },
@@ -69,7 +69,7 @@ const StructuredData = ({ type = 'Organization' }: StructuredDataProps) => {
           name: 'What services does Brandयात्रा offer?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We offer comprehensive digital marketing services including Instagram & Facebook Ads Management, YouTube Ads, Google Ads (Search & Display), Social Media Management, SEO Optimization, Email Marketing & Automation, and Brand Strategy & Consulting.'
+            text: 'We offer full-stack digital marketing services including Instagram & Facebook Ads Management, YouTube Ads, Google Ads (Search & Display), Social Media Management, SEO Optimization, Email Marketing & Automation, and Brand Strategy & Consulting.'
           }
         },
         {
@@ -77,7 +77,7 @@ const StructuredData = ({ type = 'Organization' }: StructuredDataProps) => {
           name: 'How much do your services cost?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We offer three flexible packages: Essential Growth (₹20,000/month), Accelerated Scale (₹50,000/month), and Enterprise (Custom pricing).'
+            text: 'We offer three tiers: Essential (₹20,000/month), Growth (₹50,000/month), and Enterprise (Custom pricing).'
           }
         },
         {
@@ -111,7 +111,7 @@ const StructuredData = ({ type = 'Organization' }: StructuredDataProps) => {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Essential Growth Package'
+              name: 'Essential Plan'
             },
             price: '20000',
             priceCurrency: 'INR'
@@ -120,7 +120,7 @@ const StructuredData = ({ type = 'Organization' }: StructuredDataProps) => {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Accelerated Scale Package'
+              name: 'Growth Plan'
             },
             price: '50000',
             priceCurrency: 'INR'

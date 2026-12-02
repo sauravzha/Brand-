@@ -60,7 +60,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     whyChooseUs: [
       "Deep emotional storytelling combined with strategic market whitespace analysis",
-      "Comprehensive design systems built for cross-platform longevity",
+      "Complete design systems built for cross-platform longevity",
       "Founder-level collaboration to encapsulate your company's true mission",
       "Complete vector asset kits ready for web, print, merchandise, and billboards",
       "Proven track record crafting high-recall identities for modern ventures"
@@ -68,7 +68,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     benefits: [
       "Command premium pricing with an authoritative market presence",
       "Instant recognition across social feeds, packaging, and digital ads",
-      "Consistent team alignment with comprehensive brand guidelines",
+      "Consistent team alignment with clear brand guidelines",
       "Emotional customer loyalty that drives word-of-mouth growth",
       "Eliminate design fragmentation across marketing channels"
     ],
@@ -114,7 +114,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Short-form 9:16 vertical video editing with dynamic kinetic captions",
       "Story campaigns with polls, quizzes, and conversion stickers",
       "Hashtag and audio trend research for maximum algorithmic velocity",
-      "Comprehensive monthly performance dossiers with follower demographics"
+      "Detailed monthly performance dossiers with follower demographics"
     ]
   },
 

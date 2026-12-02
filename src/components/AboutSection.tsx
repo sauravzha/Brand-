@@ -1,141 +1,112 @@
-import { Zap, Heart, TrendingUp, Users, Rocket, ArrowRight, Sparkles } from "lucide-react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { lazy, Suspense } from "react";
+import { motion } from "framer-motion";
+import TiltCard3D from "./ui/TiltCard3D";
+
+const StudioOrbital3D = lazy(() => import("./3d/StudioOrbital3D"));
 
 const milestones = [
   {
-    icon: Zap,
+    step: "01",
     year: "2024",
-    title: "Founded",
-    description: "Started with a vision. Brandयात्रा was founded by Saurav Jha and Shruti Choudhary with a simple yet powerful vision: to help startups and modern businesses transform their ideas into impactful digital journeys.",
-    color: "from-amber-500 via-orange-500 to-red-500",
-    glow: "rgba(245, 158, 11, 0.35)"
+    title: "Founded in India",
+    description:
+      "Saurav Jha and Shruti Choudhary started Brandयात्रा to give emerging Indian startups one studio for web engineering, creative production, and paid acquisition.",
   },
   {
-    icon: Users,
+    step: "02",
     year: "2024",
-    title: "First Clients",
-    description: "Built our core team and started combining creative storytelling with data-driven strategies to deliver marketing solutions that perform.",
-    color: "from-blue-500 via-indigo-500 to-cyan-500",
-    glow: "rgba(59, 130, 246, 0.35)"
+    title: "First 50 Campaigns",
+    description:
+      "Built our core creative and media-buying team, pairing rapid hook testing with strict conversion tracking on Meta and Google Search.",
   },
   {
-    icon: TrendingUp,
-    year: "2024",
-    title: "Growing Fast",
-    description: "50+ campaigns delivered. From social media campaigns to SEO optimization, we handle every aspect of your digital presence with precision and passion.",
-    color: "from-emerald-500 via-teal-500 to-green-400",
-    glow: "rgba(16, 185, 129, 0.35)"
-  },
-  {
-    icon: Heart,
+    step: "03",
     year: "2025",
-    title: "Scaling Up",
-    description: "Expanding our impact and cementing our position as growth partners committed to understanding your vision and amplifying it.",
-    color: "from-pink-500 via-rose-500 to-purple-500",
-    glow: "rgba(236, 72, 153, 0.35)"
+    title: "Workflow & CRM Automation",
+    description:
+      "Added WhatsApp API follow-ups, HubSpot pipelines, and custom analytics dashboards so generated leads convert faster without manual chasing.",
   },
   {
-    icon: Rocket,
+    step: "04",
     year: "2026",
-    title: "The Future",
-    description: "Dominating digital growth across India and worldwide. Let's grow together and build the next big thing.",
-    color: "from-primary via-purple-500 to-accent",
-    glow: "rgba(99, 102, 241, 0.35)"
-  }
+    title: "150+ Partner Accounts",
+    description:
+      "Managing ₹10Cr+ in profitable ad spend across D2C brands, B2B SaaS teams, and regional service businesses across India.",
+  },
 ];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 sm:py-36 relative overflow-hidden">
-      {/* 3D Atmospheric Background Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 -left-32 w-[550px] h-[550px] bg-gradient-to-tr from-indigo-600/15 via-purple-600/10 to-transparent rounded-full blur-[130px]" />
-        <div className="absolute -bottom-20 right-0 w-[500px] h-[500px] bg-gradient-to-br from-pink-600/15 via-orange-600/10 to-transparent rounded-full blur-[130px]" />
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 sm:mb-20">
-          <div className="space-y-4">
-            <div className="glass-pill-3d inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-widest uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span className="text-foreground/90">Our Journey & Mission</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold font-poppins tracking-tight leading-[1.1]">
-              Born from creativity,<br />
-              driven by <span className="text-gradient">data</span>
-            </h2>
-          </div>
-          <div className="flex items-end">
-            <p className="text-lg text-muted-foreground font-light leading-relaxed max-w-lg">
-              We founded Brandयात्रा because we believe high-ambition startups deserve world-class marketing. 
-              No recycled templates — bespoke 3D brand positioning that moves the needle.
-            </p>
-          </div>
-        </div>
-
-        {/* Milestone Carousel */}
-        <div className="max-w-5xl mx-auto">
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
+    <section id="about" className="py-20 sm:py-28 border-b border-border bg-background overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Sticky Thesis + Live 3D Orbital Core */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 space-y-5 lg:sticky lg:top-28"
           >
-            <CarouselContent className="-ml-4 md:-ml-6">
-              {milestones.map((milestone, index) => {
-                const Icon = milestone.icon;
-                return (
-                  <CarouselItem key={index} className="pl-4 md:pl-6 md:basis-1/2 lg:basis-1/2">
-                    <div className="h-full">
-                      <div className="glass-card-3d h-full p-8 sm:p-10 rounded-2xl space-y-6 hover:border-primary/50 transition-all duration-500 relative overflow-hidden group">
-                        
-                        {/* Slide number watermark */}
-                        <div className="absolute top-6 right-8 text-7xl font-black text-foreground/[0.04] group-hover:text-primary/[0.1] transition-colors duration-500 select-none font-poppins">
-                          0{index + 1}
-                        </div>
+            <span className="studio-eyebrow">08 · Studio & Founders</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-foreground">
+              Built by operators,{" "}
+              <span className="font-editorial text-primary font-normal text-[1.08em]">
+                not
+              </span>{" "}
+              account layers.
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Co-founded by <strong className="text-foreground font-semibold">Saurav Jha</strong> and{" "}
+              <strong className="text-foreground font-semibold">Shruti Choudhary</strong>, Brandयात्रा brings engineering, creative direction, and performance media under one roof.
+            </p>
 
-                        {/* 3D Icon Box */}
-                        <div 
-                          className={`inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${milestone.color} shadow-lg group-hover:scale-105 transition-transform duration-300 p-[1px]`}
-                          style={{ boxShadow: `0 8px 25px ${milestone.glow}` }}
-                        >
-                          <div className="w-full h-full rounded-[15px] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center border border-white/20">
-                            <Icon className="w-7 h-7 sm:w-8 sm:h-8 text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]" />
-                          </div>
-                        </div>
-                        
-                        {/* Year + Title */}
-                        <div className="space-y-1.5">
-                          <div className="text-xs font-bold tracking-[0.2em] text-primary uppercase">
-                            {milestone.year}
-                          </div>
-                          <h3 className="text-2xl sm:text-3xl font-bold font-poppins text-foreground group-hover:text-primary transition-colors">
-                            {milestone.title}
-                          </h3>
-                        </div>
-
-                        <p className="text-base text-muted-foreground leading-relaxed">
-                          {milestone.description}
-                        </p>
-                      </div>
-                    </div>
-                  </CarouselItem>
-                );
-              })}
-            </CarouselContent>
-            <div className="flex items-center justify-center gap-4 mt-10">
-              <CarouselPrevious className="position-static transform-none glass-card-3d border-white/20 hover:bg-primary/20 hover:border-primary/50 hover:text-primary" />
-              <CarouselNext className="position-static transform-none glass-card-3d border-white/20 hover:bg-primary/20 hover:border-primary/50 hover:text-primary" />
+            <div className="rounded-2xl border border-border bg-card overflow-hidden">
+              <div className="h-[190px] w-full relative bg-gradient-to-b from-muted/50 to-background/80 border-b border-border">
+                <Suspense fallback={<div className="w-full h-full" />}>
+                  <StudioOrbital3D />
+                </Suspense>
+                <span className="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-border bg-background/80 text-muted-foreground pointer-events-none">
+                  Full-Stack Growth Core
+                </span>
+              </div>
+              <div className="p-5 space-y-1.5">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold">
+                  Why we built it this way
+                </p>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Founders usually split budgets across a web freelancer, a social agency, and a media buyer—and lose conversions in the gaps between them. One team owning the full funnel fixes that.
+                </p>
+              </div>
             </div>
-          </Carousel>
+          </motion.div>
+
+          {/* Right 3D Tilt Timeline Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {milestones.map((item, idx) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="h-full"
+              >
+                <TiltCard3D tiltStrength={6} className="p-6 h-full">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-border pb-3">
+                      <span className="font-mono text-xs font-bold text-primary">{item.year}</span>
+                      <span className="font-mono text-xs text-muted-foreground">{item.step}</span>
+                    </div>
+                    <h3 className="text-xl font-bold font-display text-foreground">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </TiltCard3D>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

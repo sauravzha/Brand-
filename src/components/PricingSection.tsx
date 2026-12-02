@@ -1,190 +1,200 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { Button } from "./ui/button";
-import { Check, Sparkles, TrendingUp, Zap, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
+import TiltCard3D from "./ui/TiltCard3D";
 
 const pricingPlans = [
   {
     name: "Essential",
-    price: "₹20,000",
-    period: "/month",
-    description: "Perfect for small businesses starting their digital journey",
-    icon: Sparkles,
-    color: "from-purple-500 to-pink-500",
+    monthlyPrice: 20000,
+    description: "For early-stage businesses establishing an active acquisition baseline.",
     features: [
       "Social Media Management (1 Platform)",
       "12 Posts per month",
-      "Basic SEO Optimization",
-      "Content Creation & Copywriting",
+      "Technical & On-Page SEO Baseline",
+      "Copywriting & Creative Production",
       "Monthly Performance Report",
       "Email Support",
     ],
-    cta: "Start growing",
-    popular: false
+    cta: "Select Essential",
+    popular: false,
   },
   {
     name: "Growth",
-    price: "₹50,000",
-    period: "/month",
-    description: "Ideal for growing brands ready to aggressively scale",
-    icon: TrendingUp,
-    color: "from-primary to-accent",
+    monthlyPrice: 50000,
+    description: "For growing brands scaling paid acquisition across Meta, Google, and CRO.",
     features: [
       "Social Media Management (3 Platforms)",
-      "20 Posts per month + Stories/Reels",
+      "20 Posts per month + Reels",
       "Paid Ads Management (Meta & Google)",
-      "Advanced SEO Strategy",
-      "Influencer Outreach",
-      "Funnel Building & Optimization",
+      "Technical SEO & Landing Optimization",
+      "Creator & UGC Coordination",
+      "Funnel & WhatsApp/CRM Follow-Ups",
       "Bi-weekly Strategy Calls",
-      "Priority Support"
+      "Priority WhatsApp & Slack Access",
     ],
-    cta: "Scale your brand",
-    popular: true
+    cta: "Select Growth",
+    popular: true,
   },
   {
     name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "Comprehensive solutions for established businesses",
-    icon: Zap,
-    color: "from-orange-500 to-red-500",
+    monthlyPrice: null,
+    description: "Full-stack web engineering, media buying, and custom CRM systems.",
     features: [
-      "All Social Platforms Management",
-      "Unlimited Content & Video Production",
-      "Full-Funnel Ad Campaigns",
-      "Custom Web Development",
-      "Weekly Strategy Sessions",
-      "Dedicated Account Manager",
-      "Brand Strategy Consulting",
-      "Custom Integrations"
+      "All Social & Paid Channels",
+      "Dedicated Creative & Video Sprint Cadence",
+      "Full-Funnel Acquisition Campaigns",
+      "Custom Web & App Engineering",
+      "Weekly Growth Reviews",
+      "Dedicated Account Lead",
+      "Brand Positioning & Architecture",
+      "Custom CRM & AI Integrations",
     ],
-    cta: "Contact us",
-    popular: false
-  }
+    cta: "Request Custom Scope",
+    popular: false,
+  },
 ];
 
+const formatPrice = (amount: number) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+
 const PricingSection = () => {
+  const [billing, setBilling] = useState<"monthly" | "quarterly">("monthly");
+
   const handleContactClick = () => {
     const el = document.getElementById("contact");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="pricing" className="py-24 sm:py-36 relative overflow-hidden bg-background">
-      {/* 3D Atmospheric Background Glows */}
-      <div className="absolute top-1/4 -left-40 w-[600px] h-[600px] bg-primary/15 rounded-full blur-[150px] pointer-events-none animate-float" />
-      <div className="absolute bottom-1/4 -right-40 w-[600px] h-[600px] bg-orange-500/15 rounded-full blur-[150px] pointer-events-none animate-float" style={{ animationDelay: '3s' }} />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center space-y-4 mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill-3d text-xs font-semibold text-primary uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-orange-400" />
-            Transparent Investment Tiers
+    <section id="pricing" className="py-20 sm:py-28 border-b border-border bg-card/20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+        >
+          <div className="space-y-3 max-w-2xl">
+            <span className="studio-eyebrow">09 · Retainer Pricing</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-foreground">
+              Transparent retainers,{" "}
+              <span className="font-editorial text-primary font-normal text-[1.08em]">
+                zero
+              </span>{" "}
+              ad-spend markups.
+            </h2>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-poppins tracking-tight text-foreground">
-            Clear, ROI-backed pricing,<br />
-            <span className="text-gradient">zero hidden surprises</span>
-          </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-normal leading-relaxed">
-            Choose the engagement tier calibrated for your growth stage. Scale up or pause anytime with full transparency.
-          </p>
-        </div>
 
-        {/* Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto items-stretch">
-          {pricingPlans.map((plan, index) => {
-            const Icon = plan.icon;
-            return (
-              <div
-                key={index}
-                className={`relative group rounded-3xl glass-card-3d transition-all duration-500 flex flex-col justify-between ${
-                  plan.popular
-                    ? 'border-2 border-primary/60 shadow-[0_0_50px_rgba(139,92,246,0.35)] scale-[1.02] lg:scale-105 z-20 bg-gradient-to-b from-white/[0.08] to-white/[0.02]'
-                    : 'border border-white/15 hover:border-primary/40'
-                }`}
-              >
-                {/* Popular Badge */}
-                {plan.popular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 btn-3d-gradient rounded-full text-white text-xs font-extrabold shadow-lg tracking-wider uppercase border border-white/40">
-                    ★ Most Selected
-                  </div>
-                )}
-
-                <div className="p-7 sm:p-9 flex-1 flex flex-col justify-between">
-                  <div>
-                    {/* Icon + Plan Name */}
-                    <div className="flex items-center gap-3.5 mb-4">
-                      <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${plan.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 border border-white/20`}>
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold font-poppins text-foreground">
-                          {plan.name}
-                        </h3>
-                      </div>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-xs sm:text-sm text-muted-foreground mb-6 leading-relaxed">
-                      {plan.description}
-                    </p>
-
-                    {/* Price */}
-                    <div className="mb-6 pb-6 border-b border-white/10">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="text-4xl sm:text-5xl font-black font-poppins text-gradient">
-                          {plan.price}
-                        </span>
-                        <span className="text-muted-foreground text-sm font-semibold">
-                          {plan.period}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Features List */}
-                    <ul className="space-y-3.5 mb-8">
-                      {plan.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-start gap-3">
-                          <Check className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-400" />
-                          <span className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-medium">
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* CTA Button */}
-                  <Button
-                    onClick={handleContactClick}
-                    className={`w-full py-6 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300 group/btn shadow-md ${
-                      plan.popular
-                        ? 'btn-3d-gradient text-white border border-white/30 hover:scale-[1.02]'
-                        : 'glass-pill-3d text-foreground hover:text-primary hover:border-primary/50'
-                    }`}
-                  >
-                    <span className="flex items-center justify-center gap-2">
-                      {plan.cta}
-                      <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-border bg-card w-fit text-xs font-semibold">
+            {(["monthly", "quarterly"] as const).map((term) => {
+              const active = billing === term;
+              return (
+                <button
+                  key={term}
+                  onClick={() => setBilling(term)}
+                  className={`relative px-3.5 py-2 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    active ? "text-background" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="pricing-billing-pill"
+                      className="absolute inset-0 rounded-lg bg-foreground"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10 capitalize">{term}</span>
+                  {term === "quarterly" && (
+                    <span className="relative z-10 font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">
+                      -10%
                     </span>
-                  </Button>
-                </div>
-              </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {pricingPlans.map((plan, idx) => {
+            const displayPrice =
+              plan.monthlyPrice === null
+                ? "Custom"
+                : formatPrice(
+                    billing === "quarterly" ? Math.round(plan.monthlyPrice * 0.9) : plan.monthlyPrice
+                  );
+
+            return (
+              <motion.div
+                key={plan.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="h-full"
+              >
+                <TiltCard3D
+                  tiltStrength={5}
+                  className={`p-7 sm:p-8 h-full ${
+                    plan.popular ? "border-primary/60 shadow-xl" : ""
+                  }`}
+                >
+                  <div className="flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <h3 className="text-xl font-bold font-display text-foreground">{plan.name}</h3>
+                        {plan.popular && (
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-primary/15 text-primary border border-primary/30">
+                            Most Selected
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                        {plan.description}
+                      </p>
+
+                      <div className="pb-6 mb-6 border-b border-border flex items-baseline gap-1.5">
+                        <span className="font-mono text-3xl sm:text-4xl font-bold text-foreground tabular-nums">
+                          {displayPrice}
+                        </span>
+                        {plan.monthlyPrice !== null && (
+                          <span className="text-xs text-muted-foreground">/month</span>
+                        )}
+                      </div>
+
+                      <ul className="space-y-3 mb-8">
+                        {plan.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/85">
+                            <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Button
+                      onClick={handleContactClick}
+                      variant={plan.popular ? "default" : "outline"}
+                      className={`w-full h-11 rounded-xl text-xs sm:text-sm font-semibold ${
+                        plan.popular ? "btn-studio-primary" : "border-border bg-background hover:bg-muted"
+                      }`}
+                    >
+                      <span>{plan.cta}</span>
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </TiltCard3D>
+              </motion.div>
             );
           })}
-        </div>
-
-        {/* Custom CTA */}
-        <div className="text-center mt-12 sm:mt-16">
-          <p className="text-muted-foreground text-sm mb-4">
-            Need something custom? Let's talk about what would work for your business.
-          </p>
-          <button
-            onClick={handleContactClick}
-            className="text-primary hover:text-primary/80 transition-colors font-medium text-sm underline underline-offset-4"
-          >
-            Get a custom quote →
-          </button>
         </div>
       </div>
     </section>

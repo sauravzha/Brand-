@@ -1,80 +1,44 @@
-import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
-
-const clientLogos = [
-  { 
-    name: 'TechStart Pro', 
-    logo: 'https://cdn.simpleicons.org/google/ffffff',
-    website: '#' 
-  },
-  { 
-    name: 'EcoLife Store', 
-    logo: 'https://cdn.simpleicons.org/amazon/ffffff',
-    website: '#' 
-  },
-  { 
-    name: 'FitFusion App', 
-    logo: 'https://cdn.simpleicons.org/microsoft/ffffff',
-    website: '#' 
-  },
-  { 
-    name: 'Digital Solutions', 
-    logo: 'https://cdn.simpleicons.org/meta/ffffff',
-    website: '#' 
-  },
-  { 
-    name: 'Creative Agency', 
-    logo: 'https://cdn.simpleicons.org/adobe/ffffff',
-    website: '#' 
-  },
-  { 
-    name: 'Innovation Hub', 
-    logo: 'https://cdn.simpleicons.org/shopify/ffffff',
-    website: '#' 
-  },
+const platforms = [
+  { name: "Meta Ads & CAPI", detail: "Instagram · Facebook" },
+  { name: "Google Ads", detail: "Search · Shopping · YouTube" },
+  { name: "Shopify Plus", detail: "DTC Storefronts & CRO" },
+  { name: "HubSpot CRM", detail: "Pipeline & Attribution" },
+  { name: "WhatsApp Business", detail: "Automated Lead Nurture" },
+  { name: "GA4 & Tag Manager", detail: "Server-Side Events" },
+  { name: "Next.js & React", detail: "High-Speed Web Apps" },
 ];
 
 const ClientLogos = () => {
-  const duplicatedLogos = [...clientLogos, ...clientLogos, ...clientLogos];
+  const marqueeItems = [...platforms, ...platforms];
 
   return (
-    <section id="client-logos" className="py-16 sm:py-20 relative overflow-hidden border-y border-white/[0.06] bg-slate-950/30 backdrop-blur-md">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12 relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass-pill-3d inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-widest uppercase"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-primary" />
-          <span className="text-foreground/80">Trusted by 50+ Modern High-Growth Ventures Across India</span>
-        </motion.div>
+    <section
+      id="client-logos"
+      className="py-10 sm:py-12 border-b border-border bg-card/30 overflow-hidden"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span className="studio-eyebrow">
+          Platforms & Ad Infrastructure We Manage Daily
+        </span>
+        <span className="font-mono text-[11px] text-muted-foreground">
+          150+ Brand Accounts Across India
+        </span>
       </div>
 
-      {/* Infinite Scrolling Marquee */}
       <div className="relative w-full overflow-hidden">
-        {/* Gradient fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-        <div className="flex w-[300%] sm:w-[200%] md:w-[150%] animate-marquee hover:[animation-play-state:paused]">
-          {duplicatedLogos.map((client, index) => (
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {marqueeItems.map((item, idx) => (
             <div
-              key={index}
-              className="flex-1 flex items-center justify-center px-4 sm:px-6 group transition-all duration-300"
+              key={`${item.name}-${idx}`}
+              className="mx-3 px-5 py-3 rounded-xl border border-border bg-card flex items-center gap-3 min-w-[210px]"
             >
-              <div className="glass-card-3d flex items-center justify-center w-36 h-18 sm:w-44 sm:h-22 rounded-2xl border border-white/10 hover:border-primary/50 group-hover:scale-105 transition-all duration-300 px-4">
-                <img
-                  src={client.logo}
-                  alt={`${client.name} logo`}
-                  className="max-w-full h-7 sm:h-9 w-auto object-contain opacity-40 group-hover:opacity-95 transition-all duration-500 filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.2)]"
-                  loading="lazy"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(client.name)}&background=8b5cf6&color=fff&size=128&bold=true`;
-                  }}
-                />
+              <span className="w-2 h-2 rounded-full bg-primary/80 flex-shrink-0" />
+              <div>
+                <p className="text-xs font-bold text-foreground">{item.name}</p>
+                <p className="text-[11px] text-muted-foreground">{item.detail}</p>
               </div>
             </div>
           ))}
@@ -85,4 +49,3 @@ const ClientLogos = () => {
 };
 
 export default ClientLogos;
-
