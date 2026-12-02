@@ -83,12 +83,12 @@ const Navbar = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         isScrolled
-          ? "bg-background/85 backdrop-blur-xl border-b border-border"
-          : "bg-background/40 backdrop-blur-md border-b border-transparent"
+          ? "bg-[#080B16]/90 backdrop-blur-2xl border-b border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
+          : "bg-[#080B16]/55 backdrop-blur-xl border-b border-white/5"
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18">
+      <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-[76px]">
           <button
             onClick={() => scrollToSection("hero")}
             className="flex items-center gap-2.5 group focus:outline-none"
@@ -98,7 +98,7 @@ const Navbar = () => {
               alt="Brandयात्रा Logo"
               className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
             />
-            <span className="text-lg font-extrabold tracking-tight font-display text-foreground">
+            <span className="text-lg font-extrabold tracking-tight font-display text-white">
               Brand<span className="text-primary">यात्रा</span>
             </span>
           </button>
@@ -116,8 +116,8 @@ const Navbar = () => {
                   onClick={() => handleNavClick(link)}
                   className={`px-3.5 py-2 text-[13px] font-medium rounded-lg transition-colors ${
                     isActive
-                      ? "text-foreground bg-muted font-semibold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                      ? "text-white bg-white/10 font-semibold"
+                      : "text-white/65 hover:text-white hover:bg-white/[0.07]"
                   }`}
                 >
                   {link.label}
@@ -170,7 +170,7 @@ const Navbar = () => {
       {/* Hairline Reading / Scroll Progress */}
       <div className="h-[1px] w-full bg-transparent relative">
         <div
-          className="h-[1.5px] bg-primary transition-[width] duration-100 ease-out"
+          className="h-[1.5px] bg-gradient-to-r from-[#60D8FF] via-[#7C6CFF] to-[#B69CFF] transition-[width] duration-100 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
