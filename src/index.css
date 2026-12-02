@@ -33,89 +33,89 @@ html {
 }
 
 ::selection {
-  background: hsl(var(--primary) / 0.25);
+  background: hsl(var(--primary) / 0.28);
   color: hsl(var(--foreground));
 }
 
 @layer base {
   :root {
-    --background: 40 20% 98%;
-    --foreground: 240 10% 7%;
+    --background: 230 35% 98%;
+    --foreground: 228 38% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 7%;
+    --card-foreground: 228 38% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 7%;
+    --popover-foreground: 228 38% 10%;
 
-    --primary: 16 92% 48%;
+    --primary: 248 86% 62%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 5% 94%;
-    --secondary-foreground: 240 10% 12%;
+    --secondary: 192 92% 43%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 240 5% 93%;
-    --muted-foreground: 240 5% 42%;
+    --muted: 228 24% 94%;
+    --muted-foreground: 228 16% 42%;
 
-    --accent: 240 5% 92%;
-    --accent-foreground: 240 10% 10%;
+    --accent: 228 24% 92%;
+    --accent-foreground: 228 38% 10%;
 
     --destructive: 0 84% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 88%;
-    --input: 240 6% 88%;
-    --ring: 16 92% 48%;
+    --border: 228 20% 87%;
+    --input: 228 20% 87%;
+    --ring: 248 86% 62%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    --sidebar-background: 40 20% 97%;
-    --sidebar-foreground: 240 5% 26%;
-    --sidebar-primary: 240 6% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 5% 94%;
-    --sidebar-accent-foreground: 240 6% 10%;
-    --sidebar-border: 240 6% 90%;
-    --sidebar-ring: 16 92% 48%;
+    --sidebar-background: 230 35% 97%;
+    --sidebar-foreground: 228 20% 24%;
+    --sidebar-primary: 248 86% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 24% 93%;
+    --sidebar-accent-foreground: 228 38% 10%;
+    --sidebar-border: 228 20% 88%;
+    --sidebar-ring: 248 86% 62%;
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 96%;
+    --background: 228 45% 5%;
+    --foreground: 220 20% 96%;
 
-    --card: 240 7% 7.5%;
-    --card-foreground: 0 0% 96%;
+    --card: 228 36% 8%;
+    --card-foreground: 220 20% 96%;
 
-    --popover: 240 8% 8%;
-    --popover-foreground: 0 0% 96%;
+    --popover: 228 38% 9%;
+    --popover-foreground: 220 20% 96%;
 
-    --primary: 16 95% 56%;
+    --primary: 248 95% 70%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 6% 13%;
-    --secondary-foreground: 0 0% 96%;
+    --secondary: 192 95% 56%;
+    --secondary-foreground: 228 45% 6%;
 
-    --muted: 240 6% 11%;
-    --muted-foreground: 240 5% 63%;
+    --muted: 228 28% 12%;
+    --muted-foreground: 224 16% 68%;
 
-    --accent: 240 6% 14%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 228 30% 14%;
+    --accent-foreground: 220 20% 98%;
 
     --destructive: 0 78% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 5% 16%;
-    --input: 240 5% 16%;
-    --ring: 16 95% 56%;
+    --border: 228 24% 16%;
+    --input: 228 24% 16%;
+    --ring: 248 95% 70%;
 
-    --sidebar-background: 240 8% 6%;
-    --sidebar-foreground: 240 5% 94%;
-    --sidebar-primary: 16 95% 56%;
+    --sidebar-background: 228 40% 6%;
+    --sidebar-foreground: 220 20% 94%;
+    --sidebar-primary: 248 95% 70%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 6% 12%;
-    --sidebar-accent-foreground: 240 5% 94%;
-    --sidebar-border: 240 5% 15%;
-    --sidebar-ring: 16 95% 56%;
+    --sidebar-accent: 228 28% 12%;
+    --sidebar-accent-foreground: 220 20% 94%;
+    --sidebar-border: 228 24% 15%;
+    --sidebar-ring: 248 95% 70%;
   }
 }
 
@@ -140,32 +140,23 @@ html {
 @layer utilities {
   .studio-grid-bg {
     background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+      linear-gradient(to right, hsl(var(--border) / 0.36) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.36) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
-  .studio-dot-bg {
-    background-image: radial-gradient(hsl(var(--border) / 0.8) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
   .studio-card {
-    background-color: hsl(var(--card));
+    background-color: hsl(var(--card) / 0.85);
     border: 1px solid hsl(var(--border));
     transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
 
   .studio-card:hover {
-    border-color: hsl(var(--foreground) / 0.24);
+    border-color: hsl(var(--primary) / 0.4);
   }
 
   .studio-eyebrow {
     @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground;
-  }
-
-  .studio-accent-text {
-    color: hsl(var(--primary));
   }
 
   .font-editorial {
@@ -181,29 +172,24 @@ html {
 
   .btn-studio-primary {
     @apply bg-primary text-primary-foreground font-semibold transition-all duration-200;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px -4px hsl(var(--primary) / 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
 
   .btn-studio-primary:hover {
-    filter: brightness(1.06);
+    filter: brightness(1.08);
     transform: translateY(-1px);
+    box-shadow: 0 8px 28px -4px hsl(var(--primary) / 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
 
   .btn-studio-primary:active {
     transform: translateY(0);
   }
 
-  .animate-marquee {
-    animation: marquee 36s linear infinite;
-  }
-
-  @keyframes marquee {
-    0% {
-      transform: translateX(0%);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
+  .text-brand-gradient {
+    background: linear-gradient(120deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   @keyframes shimmer {
@@ -217,5 +203,20 @@ html {
 
   .animate-shimmer {
     animation: shimmer 1.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-vertical,
+  .animate-spotlight,
+  .animate-border-beam,
+  .animate-shine,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
   }
 }

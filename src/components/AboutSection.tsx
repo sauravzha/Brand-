@@ -1,46 +1,41 @@
-import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
-import TiltCard3D from "./ui/TiltCard3D";
+import SpotlightCard from "./aceternity/SpotlightCard";
 
-const StudioOrbital3D = lazy(() => import("./3d/StudioOrbital3D"));
-
-const milestones = [
+const studioFocus = [
   {
     step: "01",
-    year: "2024",
-    title: "Founded in India",
+    title: "Founded by Operators",
     description:
-      "Saurav Jha and Shruti Choudhary started Brandयात्रा to give emerging Indian startups one studio for web engineering, creative production, and paid acquisition.",
+      "Started by Saurav Jha and Shruti Choudhary to give modern businesses one creative and technical team across web engineering, brand identity, and marketing.",
   },
   {
     step: "02",
-    year: "2024",
-    title: "First 50 Campaigns",
+    title: "Unified Execution",
     description:
-      "Built our core creative and media-buying team, pairing rapid hook testing with strict conversion tracking on Meta and Google Search.",
+      "Instead of handoffs between separate design freelancers, web agencies, and ad managers, our studio builds your storefront, tracking, and campaigns together.",
   },
   {
     step: "03",
-    year: "2025",
-    title: "Workflow & CRM Automation",
+    title: "Full Client Ownership",
     description:
-      "Added WhatsApp API follow-ups, HubSpot pipelines, and custom analytics dashboards so generated leads convert faster without manual chasing.",
+      "Every domain, codebase, ad account, analytics property, and brand asset remains owned directly by your company.",
   },
   {
     step: "04",
-    year: "2026",
-    title: "150+ Partner Accounts",
+    title: "Built for Long-Term Clarity",
     description:
-      "Managing ₹10Cr+ in profitable ad spend across D2C brands, B2B SaaS teams, and regional service businesses across India.",
+      "Clean code, structured search architecture, and transparent reporting so your digital presence keeps compounding after launch.",
   },
 ];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-20 sm:py-28 border-b border-border bg-background overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="about"
+      className="py-20 sm:py-28 border-b border-border bg-card/20 overflow-hidden"
+    >
+      <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Sticky Thesis + Live 3D Orbital Core */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -48,62 +43,44 @@ const AboutSection = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-5 space-y-5 lg:sticky lg:top-28"
           >
-            <span className="studio-eyebrow">08 · Studio & Founders</span>
+            <span className="studio-eyebrow">About Brandयात्रा</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-foreground">
-              Built by operators,{" "}
+              Design craft meets{" "}
               <span className="font-editorial text-primary font-normal text-[1.08em]">
-                not
+                technical
               </span>{" "}
-              account layers.
+              execution.
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               Co-founded by <strong className="text-foreground font-semibold">Saurav Jha</strong> and{" "}
-              <strong className="text-foreground font-semibold">Shruti Choudhary</strong>, Brandयात्रा brings engineering, creative direction, and performance media under one roof.
+              <strong className="text-foreground font-semibold">Shruti Choudhary</strong>, Brandयात्रा helps businesses turn fragmented online channels into one cohesive digital growth engine.
             </p>
-
-            <div className="rounded-2xl border border-border bg-card overflow-hidden">
-              <div className="h-[190px] w-full relative bg-gradient-to-b from-muted/50 to-background/80 border-b border-border">
-                <Suspense fallback={<div className="w-full h-full" />}>
-                  <StudioOrbital3D />
-                </Suspense>
-                <span className="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-border bg-background/80 text-muted-foreground pointer-events-none">
-                  Full-Stack Growth Core
-                </span>
-              </div>
-              <div className="p-5 space-y-1.5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold">
-                  Why we built it this way
-                </p>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Founders usually split budgets across a web freelancer, a social agency, and a media buyer—and lose conversions in the gaps between them. One team owning the full funnel fixes that.
-                </p>
-              </div>
-            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              From responsive websites and search optimization to brand identity, campaigns, and automation workflows, every piece is built to work together.
+            </p>
           </motion.div>
 
-          {/* Right 3D Tilt Timeline Grid */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {milestones.map((item, idx) => (
+            {studioFocus.map((item, idx) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="h-full"
               >
-                <TiltCard3D tiltStrength={6} className="p-6 h-full">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between border-b border-border pb-3">
-                      <span className="font-mono text-xs font-bold text-primary">{item.year}</span>
-                      <span className="font-mono text-xs text-muted-foreground">{item.step}</span>
-                    </div>
-                    <h3 className="text-xl font-bold font-display text-foreground">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </TiltCard3D>
+                <SpotlightCard className="p-6 h-full space-y-3">
+                  <span className="font-mono text-xs font-bold text-secondary block">
+                    {item.step}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold font-display text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                </SpotlightCard>
               </motion.div>
             ))}
           </div>
