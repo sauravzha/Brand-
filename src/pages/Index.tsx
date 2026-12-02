@@ -5,20 +5,16 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import StructuredData from "@/components/StructuredData";
 
-// Lazy-loaded components for optimal performance
+// Lazy-loaded below-the-fold sections for optimal initial load
 const ClientLogos = lazy(() => import("@/components/ClientLogos"));
-const TrustBadges = lazy(() => import("@/components/TrustBadges"));
 const ServicesSection = lazy(() => import("@/components/ServicesSection"));
-const BeforeAfterShowcase = lazy(() => import("@/components/BeforeAfterShowcase"));
+const TrustBadges = lazy(() => import("@/components/TrustBadges"));
 const ProcessSection = lazy(() => import("@/components/ProcessSection"));
 const PortfolioSection = lazy(() => import("@/components/PortfolioSection"));
-const ROICalculator = lazy(() => import("@/components/ROICalculator"));
-const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
+const GrowthEcosystemSection = lazy(() => import("@/components/GrowthEcosystemSection"));
 const AboutSection = lazy(() => import("@/components/AboutSection"));
-const PricingSection = lazy(() => import("@/components/PricingSection"));
-const FAQSection = lazy(() => import("@/components/FAQSection"));
-const SocialMediaFeed = lazy(() => import("@/components/SocialMediaFeed"));
 const ContactSection = lazy(() => import("@/components/ContactSection"));
+const FinalCTASection = lazy(() => import("@/components/FinalCTASection"));
 
 const SectionSpinner = () => (
   <div className="h-32 flex items-center justify-center">
@@ -28,52 +24,40 @@ const SectionSpinner = () => (
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-background selection:bg-primary/25 selection:text-primary">
       <StructuredData />
       <Navbar />
       <main>
-        {/* 1. Hero with asymmetric layout and real metrics */}
+        {/* Section 2: Hero + Signature 3D Growth Engine */}
         <HeroSection />
 
         <Suspense fallback={<SectionSpinner />}>
-          {/* 2. Immediate Social Proof marquee */}
+          {/* Section 3: Capabilities Marquee Strip */}
           <ClientLogos />
 
-          {/* 3. Industry Accreditations Strip (Meta, Google, Shopify, HubSpot) */}
-          <TrustBadges />
-
-          {/* 4. Core Services & Specializations */}
+          {/* Section 4: Five Visually Distinct Services */}
           <ServicesSection />
 
-          {/* 5. Before vs After Client Transformations */}
-          <BeforeAfterShowcase />
+          {/* Section 5: Why Choose Brand Yatra */}
+          <TrustBadges />
 
-          {/* 6. Execution Methodology (Discovery to Scale) */}
+          {/* Section 6: GSAP ScrollTrigger 5-Step Process Timeline */}
           <ProcessSection />
 
-          {/* 7. Featured Client Case Studies */}
+          {/* Section 7: Selected Work & Clearly Labelled Studio Concepts */}
           <PortfolioSection />
 
-          {/* 8. Interactive Growth & ROI Engine */}
-          <ROICalculator />
+          {/* Section 8: Interactive Growth Ecosystem (Magic UI Animated Beams) */}
+          <GrowthEcosystemSection />
 
-          {/* 9. Verified Client Testimonials */}
-          <TestimonialsSection />
-
-          {/* 10. Brand Story, Philosophy & Milestones */}
+          {/* Studio & Founders Overview */}
           <AboutSection />
 
-          {/* 11. Transparent Pricing Tiers */}
-          <PricingSection />
-
-          {/* 12. Questions & Objections Answered */}
-          <FAQSection />
-
-          {/* 13. Behind The Scenes & Live Experiments */}
-          <SocialMediaFeed />
-
-          {/* 14. Final High-Intent Audit Booking */}
+          {/* Section 9: Contact & Project Enquiry */}
           <ContactSection />
+
+          {/* Section 10: Final CTA */}
+          <FinalCTASection />
         </Suspense>
       </main>
       <Footer />

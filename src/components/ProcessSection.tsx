@@ -1,191 +1,228 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, Target, Rocket, BarChart3, CheckCircle2, ArrowRight } from "lucide-react";
-import TiltCard3D from "./ui/TiltCard3D";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Compass, Layers, Code2, Rocket, TrendingUp } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const processSteps = [
   {
     number: "01",
-    window: "Week 1",
-    title: "Audit & Unit Economics",
-    description:
-      "We inspect your ad accounts, landing page speed, GA4/CAPI tracking, margins, and competitor creatives before touching a rupee of spend.",
-    icon: Search,
-    details: [
-      "Ad account & pixel/CAPI audit",
-      "Landing page conversion teardown",
-      "Competitor offer & creative review",
-      "Target CAC & ROAS guardrails",
-    ],
+    title: "Discover",
+    description: "We understand your business, audience, challenges and objectives.",
+    icon: Compass,
   },
   {
     number: "02",
-    window: "Week 2",
-    title: "Funnel & Creative Architecture",
+    title: "Strategise",
     description:
-      "We fix broken landing pages, structure campaigns by buyer intent, wire WhatsApp/CRM capture, and script the first batch of creatives.",
-    icon: Target,
-    details: [
-      "Dedicated campaign & ad set structure",
-      "High-converting landing page build",
-      "WhatsApp & CRM lead routing",
-      "Initial hook & copy scripts",
-    ],
+      "We identify the right combination of design, development and marketing solutions.",
+    icon: Layers,
   },
   {
     number: "03",
-    window: "Weeks 3–8",
-    title: "Weekly Creative & Bid Sprints",
-    description:
-      "Campaigns go live with weekly creative refreshes, negative-keyword pruning, and budget shifts toward winning hooks.",
-    icon: Rocket,
-    details: [
-      "Weekly static & UGC creative drops",
-      "Search term & placement pruning",
-      "Landing page A/B tests",
-      "Real-time spend pacing",
-    ],
+    title: "Create",
+    description: "We design, develop and implement your digital solution.",
+    icon: Code2,
   },
   {
     number: "04",
-    window: "Ongoing",
-    title: "Reporting & Compounding Scale",
+    title: "Launch",
+    description: "We test, refine and launch the project.",
+    icon: Rocket,
+  },
+  {
+    number: "05",
+    title: "Optimise",
     description:
-      "Bi-weekly reviews tie ad spend directly to net orders and sales calls, expanding winning angles into new formats and channels.",
-    icon: BarChart3,
-    details: [
-      "Blended MER & cohort reporting",
-      "Bi-weekly founder strategy reviews",
-      "Retention & repeat-buyer flows",
-      "New channel expansion",
-    ],
+      "We monitor performance and identify opportunities for continuous improvement.",
+    icon: TrendingUp,
   },
 ];
 
 const ProcessSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeStep = processSteps[activeIndex];
-  const ActiveIcon = activeStep.icon;
+  const sectionRef = useRef<HTMLElement>(null);
+  const desktopLineRef = useRef<HTMLDivElement>(null);
+  const mobileLineRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Horizontal desktop progress line & staggered step illumination
+      if (desktopLineRef.current) {
+        gsap.fromTo(
+          desktopLineRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 65%",
+              end: "bottom 75%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      if (mobileLineRef.current) {
+        gsap.fromTo(
+          mobileLineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 70%",
+              end: "bottom 80%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      const cards = section.querySelectorAll<HTMLElement>("[data-process-step]");
+      cards.forEach((card, index) => {
+        const badge = card.querySelector<HTMLElement>("[data-step-badge]");
+        gsap.fromTo(
+          card,
+          { opacity: 0.35, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            delay: index * 0.05,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 82%",
+              toggleActions: "play none none reverse",
+              onEnter: () => badge?.classList.add("border-primary", "bg-primary", "text-white"),
+              onLeaveBack: () =>
+                badge?.classList.remove("border-primary", "bg-primary", "text-white"),
+            },
+          }
+        );
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
 
   return (
-    <section id="process" className="py-20 sm:py-28 border-b border-border bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
-        >
+    <section
+      ref={sectionRef}
+      id="process"
+      className="py-20 sm:py-28 border-b border-border bg-background relative overflow-hidden"
+    >
+      <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="space-y-3 max-w-2xl">
-            <span className="studio-eyebrow">04 · Execution Cadence</span>
+            <span className="studio-eyebrow">Our Process</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-foreground">
-              Four operating phases from{" "}
+              From First Conversation to Digital{" "}
               <span className="font-editorial text-primary font-normal text-[1.08em]">
-                audit
-              </span>{" "}
-              to scale.
+                Growth
+              </span>
+              .
             </h2>
           </div>
           <p className="text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
-            Predictable weekly execution with clear owners, live dashboards, and zero agency mystery.
+            Five deliberate phases taking you from initial alignment to measurable execution and iteration.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 space-y-2.5">
-            {processSteps.map((step, idx) => {
-              const isSelected = idx === activeIndex;
+        {/* Desktop Horizontal Timeline */}
+        <div className="hidden lg:block relative pt-4">
+          {/* Connecting Base & Active Track */}
+          <div
+            aria-hidden="true"
+            className="absolute top-[27px] left-[10%] right-[10%] h-[2px] bg-border"
+          >
+            <div
+              ref={desktopLineRef}
+              className="h-full w-full origin-left bg-gradient-to-r from-primary to-secondary"
+            />
+          </div>
+
+          <div className="grid grid-cols-5 gap-4">
+            {processSteps.map((step) => {
+              const Icon = step.icon;
               return (
-                <button
+                <div
                   key={step.number}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`relative w-full text-left p-5 rounded-xl border transition-colors cursor-pointer flex items-start justify-between gap-4 overflow-hidden ${
-                    isSelected
-                      ? "border-primary bg-card shadow-sm"
-                      : "border-border bg-card/40 hover:bg-card hover:border-foreground/25"
-                  }`}
+                  data-process-step
+                  className="relative flex flex-col items-start space-y-5"
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="process-active-bar"
-                      className="absolute left-0 top-0 bottom-0 w-1 bg-primary"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <div className="flex items-start gap-4">
-                    <span
-                      className={`font-mono text-xs font-bold mt-1 ${
-                        isSelected ? "text-primary" : "text-muted-foreground"
-                      }`}
-                    >
-                      {step.number}
-                    </span>
-                    <div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block">
-                        {step.window}
-                      </span>
-                      <h3 className="text-base font-bold font-display text-foreground mt-0.5">
+                  {/* Step Node */}
+                  <div
+                    data-step-badge
+                    className="relative z-10 w-12 h-12 rounded-full border border-border bg-card flex items-center justify-center font-mono text-xs font-bold text-foreground transition-colors duration-300 shadow-sm"
+                  >
+                    {step.number}
+                  </div>
+
+                  {/* Step Card */}
+                  <div className="w-full flex-1 rounded-2xl border border-border bg-card/80 p-5 space-y-3 hover:border-primary/45 transition-colors">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-bold font-display text-foreground">
                         {step.title}
                       </h3>
+                      <Icon className="w-4 h-4 text-secondary flex-shrink-0" />
                     </div>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {step.description}
+                    </p>
                   </div>
-                  <ArrowRight
-                    className={`w-4 h-4 mt-1 flex-shrink-0 transition-transform ${
-                      isSelected ? "text-primary translate-x-0.5" : "text-muted-foreground"
-                    }`}
-                  />
-                </button>
+                </div>
               );
             })}
           </div>
+        </div>
 
-          <div className="lg:col-span-7">
-            <TiltCard3D tiltStrength={4} className="p-6 sm:p-9">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeStep.number}
-                  initial={{ opacity: 0, x: 10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  transition={{ duration: 0.24 }}
-                  className="space-y-6"
-                >
-                  <div className="flex items-center justify-between border-b border-border pb-5">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-11 h-11 rounded-xl border border-border bg-muted/60 flex items-center justify-center text-primary">
-                        <ActiveIcon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <span className="font-mono text-xs text-primary uppercase tracking-wider">
-                          Phase {activeStep.number} · {activeStep.window}
-                        </span>
-                        <h3 className="text-2xl font-bold font-display text-foreground">
-                          {activeStep.title}
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    {activeStep.description}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    {activeStep.details.map((detail) => (
-                      <div
-                        key={detail}
-                        className="p-3.5 rounded-xl border border-border bg-muted/30 flex items-center gap-2.5"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                        <span className="text-xs sm:text-sm font-medium text-foreground">{detail}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </TiltCard3D>
+        {/* Tablet / Mobile Vertical Timeline */}
+        <div className="lg:hidden relative pl-10 space-y-6">
+          <div
+            aria-hidden="true"
+            className="absolute left-[19px] top-3 bottom-3 w-[2px] bg-border"
+          >
+            <div
+              ref={mobileLineRef}
+              className="w-full h-full origin-top bg-gradient-to-b from-primary to-secondary"
+            />
           </div>
+
+          {processSteps.map((step) => {
+            const Icon = step.icon;
+            return (
+              <div key={step.number} data-process-step className="relative">
+                <div
+                  data-step-badge
+                  className="absolute -left-10 top-1 w-10 h-10 rounded-full border border-border bg-card flex items-center justify-center font-mono text-xs font-bold text-foreground transition-colors duration-300"
+                >
+                  {step.number}
+                </div>
+
+                <div className="rounded-2xl border border-border bg-card/85 p-5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-bold font-display text-foreground">
+                      {step.title}
+                    </h3>
+                    <Icon className="w-4 h-4 text-secondary flex-shrink-0" />
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

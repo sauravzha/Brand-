@@ -3,24 +3,25 @@ import logo from "@/assets/brandyatra-logo.png";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const footerLinks = {
-  services: [
-    { label: "Web & Full-Stack", href: "#services" },
-    { label: "Meta & Google Ads", href: "#services" },
-    { label: "SEO & Search Growth", href: "#services" },
-    { label: "AI & CRM Workflows", href: "#services" },
-    { label: "Brand Identity", href: "#services" },
+  navigation: [
+    { label: "Home", href: "#hero" },
+    { label: "Services", href: "#services" },
+    { label: "Our Process", href: "#process" },
+    { label: "Work", href: "#portfolio" },
+    { label: "About", href: "#about" },
+    { label: "Contact", href: "#contact" },
   ],
-  company: [
-    { label: "Case Studies", href: "#portfolio" },
-    { label: "ROAS Forecaster", href: "#roi-calculator" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Our Story", href: "#about" },
-    { label: "Careers", to: "/careers" },
+  services: [
+    { label: "Website Development", href: "#services" },
+    { label: "SEO & Search Visibility", href: "#services" },
+    { label: "Brand & Digital Marketing", href: "#services" },
+    { label: "AI Automation & Integration", href: "#services" },
+    { label: "Graphic & Creative Design", href: "#services" },
   ],
   resources: [
-    { label: "Growth Dispatch (Blog)", to: "/blog" },
-    { label: "Free Playbooks", to: "/resources" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Blog", to: "/blog" },
+    { label: "Resources", to: "/resources" },
+    { label: "Careers", to: "/careers" },
     { label: "Privacy Policy", to: "/privacy-policy" },
     { label: "Terms of Service", to: "/terms-and-conditions" },
   ],
@@ -45,9 +46,9 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-border bg-card/40">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 py-16">
+    <footer className="bg-background">
+      <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 py-14 sm:py-16">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-5">
             <button
@@ -61,18 +62,18 @@ const Footer = () => {
             </button>
 
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Performance marketing, conversion websites, and CRM automation for startups and growing brands across India.
+              Web development, search visibility, brand marketing, creative design, and workflow automation for modern businesses.
             </p>
 
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href="https://wa.me/919288419270?text=Hi%20BrandYatra!%20I'd%20like%20to%20discuss%20scaling%20my%20brand."
+                href="https://wa.me/919288419270?text=Hi%20BrandYatra!%20I'd%20like%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Direct"
-                className="h-9 px-3 rounded-lg border border-border bg-card hover:border-emerald-500/50 text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
+                className="h-9 px-3 rounded-lg border border-border bg-card hover:border-secondary/60 text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-emerald-500" />
+                <MessageSquare className="w-3.5 h-3.5 text-secondary" />
                 <span>WhatsApp</span>
               </a>
               <a
@@ -94,16 +95,16 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Services */}
+          {/* Navigation */}
           <div className="lg:col-span-2 lg:col-start-6">
             <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-4">
-              Capabilities
+              Navigation
             </h4>
             <ul className="space-y-2.5">
-              {footerLinks.services.map((link) => (
+              {footerLinks.navigation.map((link) => (
                 <li key={link.label}>
                   <button
-                    onClick={() => link.href && scrollTo(link.href)}
+                    onClick={() => scrollTo(link.href)}
                     className="text-sm text-foreground/80 hover:text-primary transition-colors text-left"
                   >
                     {link.label}
@@ -113,62 +114,44 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Company */}
-          <div className="lg:col-span-2">
+          {/* Services */}
+          <div className="lg:col-span-3">
             <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-4">
-              Studio
+              Services
             </h4>
             <ul className="space-y-2.5">
-              {footerLinks.company.map((link) => (
+              {footerLinks.services.map((link) => (
                 <li key={link.label}>
-                  {link.to ? (
-                    <Link
-                      to={link.to}
-                      className="text-sm text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  ) : (
-                    <button
-                      onClick={() => link.href && scrollTo(link.href)}
-                      className="text-sm text-foreground/80 hover:text-primary transition-colors text-left"
-                    >
-                      {link.label}
-                    </button>
-                  )}
+                  <button
+                    onClick={() => scrollTo(link.href)}
+                    className="text-sm text-foreground/80 hover:text-primary transition-colors text-left"
+                  >
+                    {link.label}
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Resources + Direct */}
-          <div className="lg:col-span-3">
+          {/* Studio Links & Direct */}
+          <div className="lg:col-span-2">
             <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-4">
-              Resources & Legal
+              Studio & Legal
             </h4>
             <ul className="space-y-2.5">
               {footerLinks.resources.map((link) => (
                 <li key={link.label}>
-                  {link.to ? (
-                    <Link
-                      to={link.to}
-                      className="text-sm text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  ) : (
-                    <button
-                      onClick={() => link.href && scrollTo(link.href)}
-                      className="text-sm text-foreground/80 hover:text-primary transition-colors text-left"
-                    >
-                      {link.label}
-                    </button>
-                  )}
+                  <Link
+                    to={link.to}
+                    className="text-sm text-foreground/80 hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 pt-4 border-t border-border space-y-1.5">
+            <div className="mt-5 pt-4 border-t border-border space-y-1">
               <a
                 href="mailto:hello.brandyatra@gmail.com"
                 className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:text-primary transition-colors"
@@ -183,7 +166,7 @@ const Footer = () => {
 
         <div className="py-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} Brandयात्रा. Founded by Saurav Jha & Shruti Choudhary.</p>
-          <p className="font-mono text-[11px]">India · Remote Worldwide</p>
+          <p className="font-mono text-[11px]">Digital Growth & Creative Technology Studio</p>
         </div>
       </div>
     </footer>

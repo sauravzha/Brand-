@@ -1,142 +1,109 @@
 import { motion } from "framer-motion";
-import { ShieldCheck, Award, CheckCircle2, Lock, Flame, TrendingUp, Rocket } from "lucide-react";
-import AnimatedNumber from "./ui/AnimatedNumber";
-import TiltCard3D from "./ui/TiltCard3D";
+import { Compass, Layers, Cpu, BarChart3 } from "lucide-react";
+import SpotlightCard from "./aceternity/SpotlightCard";
+import BorderBeam from "./magicui/BorderBeam";
 
-const impactStats = [
+const pillars = [
   {
-    value: 10,
-    prefix: "₹",
-    suffix: "Cr+",
-    decimals: 0,
-    label: "Ad Spend Managed",
-    detail: "Meta, Google Search, Shopping, and YouTube campaigns audited weekly.",
-    icon: Flame,
+    number: "01",
+    title: "Strategy Before Execution",
+    description:
+      "Every website, campaign, and creative direction starts with clear audience research, positioning, and a defined business objective—never guesswork.",
+    icon: Compass,
   },
   {
-    value: 3.8,
-    prefix: "",
-    suffix: "x",
-    decimals: 1,
-    label: "Blended ROAS",
-    detail: "Measured against real net revenue and unit margins, not gross clicks.",
-    icon: TrendingUp,
+    number: "02",
+    title: "Design With Purpose",
+    description:
+      "Visual craft exists to make your brand clear and memorable. Clean typography, intentional layouts, and responsive interfaces guide visitors toward action.",
+    icon: Layers,
   },
   {
-    value: 150,
-    prefix: "",
-    suffix: "+",
-    decimals: 0,
-    label: "Brands Scaled",
-    detail: "D2C stores, B2B SaaS teams, and local service businesses across India.",
-    icon: Rocket,
+    number: "03",
+    title: "Technology That Performs",
+    description:
+      "Modern frontends, clean technical SEO structure, and connected automation tools keep your digital presence fast, accessible, and easy to scale.",
+    icon: Cpu,
   },
   {
-    value: 98,
-    prefix: "",
-    suffix: "%",
-    decimals: 0,
-    label: "6-Month Retention",
-    detail: "Clients stay for results and direct founder-level execution.",
-    icon: ShieldCheck,
+    number: "04",
+    title: "Growth That Can Be Measured",
+    description:
+      "Analytics, conversion events, and search visibility tracking are wired into every project so you always know what is working and why.",
+    icon: BarChart3,
   },
-];
-
-const credentials = [
-  { title: "Google Ads Certified", sub: "Search, Shopping & YouTube", icon: Award },
-  { title: "Meta Media Buying", sub: "CAPI & Creative Testing", icon: Flame },
-  { title: "Shopify Partner", sub: "CRO & Store Architecture", icon: CheckCircle2 },
-  { title: "HubSpot & WhatsApp Ops", sub: "Automated Lead Routing", icon: ShieldCheck },
-  { title: "100% IP Ownership", sub: "Code, Ad Accounts & Data Yours", icon: Lock },
 ];
 
 const TrustBadges = () => {
   return (
-    <section className="py-16 sm:py-24 border-b border-border bg-background relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="why-choose-us"
+      className="py-20 sm:py-28 border-b border-border bg-card/20 relative overflow-hidden"
+    >
+      <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        {/* Central Statement */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+          className="max-w-3xl mx-auto text-center space-y-4 mb-14"
         >
-          <div className="space-y-3 max-w-2xl">
-            <span className="studio-eyebrow">01 · Track Record</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-foreground">
-              Every rupee tracked from{" "}
-              <span className="font-editorial text-primary font-normal text-[1.1em]">
-                impression
-              </span>{" "}
-              to invoice.
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
-            Our reporting connects ad spend directly to conversions, CAC, and repeat purchases—with full ownership of every ad account and codebase.
+          <span className="studio-eyebrow justify-center">Why Brandयात्रा</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-foreground">
+            More Than a Service Provider. Your Digital{" "}
+            <span className="font-editorial text-primary font-normal text-[1.08em]">
+              Growth
+            </span>{" "}
+            Partner.
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Disconnected vendors build fragmented brands. We unite design, web engineering, search visibility, and automation inside one cohesive team.
           </p>
         </motion.div>
 
-        {/* 4-column 3D Tilt Metric Bento */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-          {impactStats.map((item, idx) => {
-            const Icon = item.icon;
+        {/* Four Value Pillars with Aceternity Spotlight Cards + Magic UI Border Accent */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
             return (
               <motion.div
-                key={item.label}
+                key={pillar.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="h-full"
               >
-                <TiltCard3D tiltStrength={6} className="p-6 sm:p-7 h-full">
-                  <div className="flex flex-col justify-between h-full space-y-6">
+                <SpotlightCard
+                  spotlightColor={
+                    idx % 2 === 0
+                      ? "rgba(124, 108, 255, 0.16)"
+                      : "rgba(34, 211, 238, 0.14)"
+                  }
+                  className="p-6 sm:p-7 h-full flex flex-col justify-between relative"
+                >
+                  {idx === 0 && <BorderBeam size={160} duration={12} />}
+                  <div className="space-y-5">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                        {item.label}
-                      </span>
-                      <div className="w-8 h-8 rounded-lg border border-border bg-muted/60 flex items-center justify-center text-primary">
-                        <Icon className="w-4 h-4" />
+                      <div className="w-10 h-10 rounded-xl border border-border bg-muted/70 flex items-center justify-center text-primary">
+                        <Icon className="w-5 h-5" />
                       </div>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {pillar.number}
+                      </span>
                     </div>
-                    <div>
-                      <p className="font-mono text-3xl sm:text-4xl font-bold text-foreground tabular-nums">
-                        <AnimatedNumber
-                          value={item.value}
-                          prefix={item.prefix}
-                          suffix={item.suffix}
-                          decimals={item.decimals}
-                          formatLocale={false}
-                        />
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                        {item.detail}
+
+                    <div className="space-y-2">
+                      <h3 className="text-lg sm:text-xl font-bold font-display text-foreground">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {pillar.description}
                       </p>
                     </div>
                   </div>
-                </TiltCard3D>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Accreditations Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {credentials.map((cred, idx) => {
-            const Icon = cred.icon;
-            return (
-              <motion.div
-                key={cred.title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 transition-colors flex items-start gap-3"
-              >
-                <Icon className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-xs font-bold text-foreground">{cred.title}</p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">{cred.sub}</p>
-                </div>
+                </SpotlightCard>
               </motion.div>
             );
           })}
