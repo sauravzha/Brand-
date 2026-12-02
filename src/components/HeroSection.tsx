@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, Layers, Box, Rotate3D } from "l
 import TiltCard3D from "./ui/TiltCard3D";
 import AnimatedNumber from "./ui/AnimatedNumber";
 
-const StudioOrbital3D = lazy(() => import("./3d/StudioOrbital3D"));
+const GrowthEngine3D = lazy(() => import("./3d/GrowthEngine3D"));
 const ShowcaseDevices3D = lazy(() => import("./3d/ShowcaseDevices3D"));
 
 type VerticalKey = "d2c" | "b2b" | "local";
@@ -99,7 +99,7 @@ const HeroSection = () => {
       {/* Ambient Interactive 3D Geometric Lattice behind Right Stage */}
       <div className="hidden lg:block absolute right-[-4%] top-12 w-[560px] h-[560px] opacity-65 pointer-events-none z-0">
         <Suspense fallback={null}>
-          <StudioOrbital3D />
+          <GrowthEngine3D />
         </Suspense>
       </div>
 
@@ -123,19 +123,18 @@ const HeroSection = () => {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[64px] font-extrabold font-display tracking-tight leading-[1.04] text-foreground">
-              <span className="block">We build brands buyers</span>
+              <span className="block">We build brands people</span>
               <span className="block">
-                remember—and{" "}
+                remember. Then we build{" "}
                 <span className="font-editorial text-primary font-normal tracking-normal text-[1.1em]">
-                  funnels
+                  momentum
                 </span>
               </span>
-              <span className="block">that pay back ad spend.</span>
+              <span className="block">that moves your business forward.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              Most agencies hand you slides and vanity clicks. Brandयात्रा pairs conversion websites,
-              Meta and Google media buying, SEO, and automated WhatsApp/CRM workflows under one in-house team.
+              Brandयात्रा brings strategy, digital experiences, performance marketing and intelligent automation together—so every part of your growth system works in the same direction.
             </p>
 
             {/* Primary Actions */}
