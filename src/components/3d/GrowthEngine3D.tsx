@@ -1,34 +1,230 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, Lightformer, OrbitControls, Sparkles } from "@react-three/drei";
+import {
+  Environment,
+  Float,
+  Lightformer,
+  OrbitControls,
+  Sparkles,
+  useTexture,
+} from "@react-three/drei";
 import * as THREE from "three";
 import { useInView } from "framer-motion";
 import StudioCanvasWrapper from "./StudioCanvasWrapper";
 
-const SATELLITES: {
-  position: [number, number, number];
-  color: string;
-  size: number;
-  speed: number;
-}[] = [
-  { position: [1.85, 0.55, 0.25], color: "#38bdf8", size: 0.095, speed: 1.5 }, // Websites
-  { position: [-1.75, -0.65, 0.45], color: "#8b7cff", size: 0.085, speed: 1.8 }, // Search
-  { position: [0.42, 1.82, -0.35], color: "#2dd4bf", size: 0.08, speed: 1.4 }, // Marketing
-  { position: [-0.55, -1.78, -0.4], color: "#c4b5fd", size: 0.075, speed: 1.6 }, // Automation
-];
+/** Generates a procedural metallic circuit-grid texture & bump map for the 3D core */
+function useCoreSurfaceTextures() {
+  const textures = useMemo(() => {
+    const size = 512;
+    const colorCanvas = document.createElement("canvas");
+    colorCanvas.width = size;
+    colorCanvas.height = size;
+    const ctx = colorCanvas.getContext("2d");
 
-function OrbitalCore({ reducedMotion }: { reducedMotion: boolean }) {
+    const bumpCanvas = document.createElement("canvas");
+    bumpCanvas.width = size;
+    bumpCanvas.height = size;
+    const bCtx = bumpCanvas.getContext("2d");
+
+    if (ctx && bCtx) {
+      // Base deep navy-violet brushed metallic finish
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#101631");
+      grad.addColorStop(0.5, "#1a1f47");
+      grad.addColorStop(1, "#0d1329");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      bCtx.fillStyle = "#808080";
+      bCtx.fillRect(0, 0, size, size);
+
+      // Subtle architectural grid grooves
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+      ctx.lineWidth = 1.5;
+      bCtx.strokeStyle = "#303030";
+      bCtx.lineWidth = 2;
+
+      const step = 32;
+      for (let i = 0; i <= size; i += step) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, size);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(size, i);
+        ctx.stroke();
+
+        bCtx.beginPath();
+        bCtx.moveTo(i, 0);
+        bCtx.lineTo(i, size);
+        bCtx.stroke();
+
+        bCtx.beginPath();
+        bCtx.moveTo(0, i);
+        bCtx.lineTo(size, i);
+        bCtx.stroke();
+      }
+
+      // Highlight intersection nodes in electric violet & cyan
+      for (let x = step; x < size; x += step * 2) {
+        for (let y = step; y < size; y += step * 2) {
+          ctx.fillStyle = (x + y) % 128 === 0 ? "#22d3ee" : "#8b7cff";
+          ctx.beginPath();
+          ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          bCtx.fillStyle = "#ffffff";
+          bCtx.beginPath();
+          bCtx.arc(x, y, 3, 0, Math.PI * 2);
+          bCtx.fill();
+        }
+      }
+    }
+
+    const map = new THREE.CanvasTexture(colorCanvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.wrapS = THREE.RepeatWrapping;
+    map.wrapT = THREE.RepeatWrapping;
+
+    const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+    bumpMap.wrapS = THREE.RepeatWrapping;
+    bumpMap.wrapT = THREE.RepeatWrapping;
+
+    return { map, bumpMap };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      textures.map.dispose();
+      textures.bumpMap.dispose();
+    };
+  }, [textures]);
+
+  return textures;
+}
+
+/** Generates crisp procedural UI card textures for SEO and Automation orbiting modules */
+function useCardCanvasTexture(title: string, subtitle: string, accent: string, type: "seo" | "ai") {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 320;
+    const ctx = canvas.getContext("2d");
+
+    if (ctx) {
+      // Dark navy card surface
+      ctx.fillStyle = "#0b1022";
+      ctx.fillRect(0, 0, 512, 320);
+
+      // Border rim
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(4, 4, 504, 312);
+
+      // Header pill
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(28, 28, 180, 34);
+      ctx.fillStyle = accent;
+      ctx.font = "bold 18px monospace";
+      ctx.fillText(title, 42, 51);
+
+      // Subtitle
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "600 22px sans-serif";
+      ctx.fillText(subtitle, 28, 98);
+
+      if (type === "seo") {
+        // Search bar + ascending trend line
+        ctx.fillStyle = "#161f3d";
+        ctx.fillRect(28, 122, 456, 44);
+        ctx.strokeStyle = "rgba(148,163,184,0.3)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(28, 122, 456, 44);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "16px monospace";
+        ctx.fillText("brandyatra.online  /  search-visibility", 44, 150);
+
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(36, 275);
+        ctx.bezierCurveTo(150, 260, 280, 210, 468, 188);
+        ctx.stroke();
+
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(468, 188, 8, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Connected workflow nodes
+        const nodes = [
+          { x: 40, label: "FORM" },
+          { x: 204, label: "AI" },
+          { x: 368, label: "CRM" },
+        ];
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(140, 220);
+        ctx.lineTo(380, 220);
+        ctx.stroke();
+
+        nodes.forEach((n) => {
+          ctx.fillStyle = "#151d3a";
+          ctx.fillRect(n.x, 182, 108, 76);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(n.x, 182, 108, 76);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 18px monospace";
+          ctx.fillText(n.label, n.x + 26, 227);
+        });
+      }
+    }
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, [title, subtitle, accent, type]);
+
+  useEffect(() => {
+    return () => texture.dispose();
+  }, [texture]);
+
+  return texture;
+}
+
+function OrbitalEcosystem({ reducedMotion }: { reducedMotion: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
-  const innerRef = useRef<THREE.Mesh>(null);
+  const coreRef = useRef<THREE.Mesh>(null);
   const ringARef = useRef<THREE.Mesh>(null);
   const ringBRef = useRef<THREE.Mesh>(null);
+
+  const { map: coreMap, bumpMap: coreBump } = useCoreSurfaceTextures();
+  const [dashboardTex, mobileTex, logoTex] = useTexture([
+    "/dashboard_ui.png",
+    "/mobile_ui.png",
+    "/brandyatra-logo.png",
+  ]);
+
+  useMemo(() => {
+    dashboardTex.colorSpace = THREE.SRGBColorSpace;
+    mobileTex.colorSpace = THREE.SRGBColorSpace;
+    logoTex.colorSpace = THREE.SRGBColorSpace;
+  }, [dashboardTex, mobileTex, logoTex]);
+
+  const seoTex = useCardCanvasTexture("SEO & AEO", "Search Discoverability", "#22d3ee", "seo");
+  const aiTex = useCardCanvasTexture("AUTOMATION", "Connected Workflows", "#8b7cff", "ai");
 
   useFrame((state, delta) => {
     if (reducedMotion) return;
     const t = state.clock.elapsedTime;
     if (groupRef.current) {
-      const targetX = state.pointer.y * 0.16;
-      const targetY = state.pointer.x * 0.22 + t * 0.12;
+      const targetX = state.pointer.y * 0.14;
+      const targetY = state.pointer.x * 0.22 + t * 0.1;
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
         targetX,
@@ -40,100 +236,175 @@ function OrbitalCore({ reducedMotion }: { reducedMotion: boolean }) {
         delta * 2.5
       );
     }
-    if (innerRef.current) {
-      innerRef.current.rotation.y -= delta * 0.22;
+    if (coreRef.current) {
+      coreRef.current.rotation.y -= delta * 0.18;
     }
-    if (ringARef.current) {
-      ringARef.current.rotation.z += delta * 0.18;
-    }
-    if (ringBRef.current) {
-      ringBRef.current.rotation.z -= delta * 0.14;
-    }
+    if (ringARef.current) ringARef.current.rotation.z += delta * 0.14;
+    if (ringBRef.current) ringBRef.current.rotation.z -= delta * 0.11;
   });
 
   return (
     <group ref={groupRef}>
+      {/* Central Textured Core Sphere + Brand Emblem Badge */}
       <Float
-        speed={reducedMotion ? 0 : 1.25}
-        rotationIntensity={reducedMotion ? 0 : 0.16}
-        floatIntensity={reducedMotion ? 0 : 0.35}
+        speed={reducedMotion ? 0 : 1.1}
+        rotationIntensity={reducedMotion ? 0 : 0.12}
+        floatIntensity={reducedMotion ? 0 : 0.25}
       >
-        {/* Translucent Faceted Obsidian-Violet Core */}
-        <mesh ref={innerRef}>
-          <icosahedronGeometry args={[1.02, 1]} />
-          <meshPhysicalMaterial
-            color="#5b4ef0"
-            metalness={0.72}
-            roughness={0.18}
-            clearcoat={1}
-            clearcoatRoughness={0.1}
-            emissive="#251a72"
-            emissiveIntensity={0.65}
-            flatShading
-          />
-        </mesh>
+        <group>
+          <mesh ref={coreRef}>
+            <sphereGeometry args={[0.92, 48, 48]} />
+            <meshStandardMaterial
+              map={coreMap}
+              bumpMap={coreBump}
+              bumpScale={0.035}
+              metalness={0.78}
+              roughness={0.28}
+              emissive="#1e1b4b"
+              emissiveIntensity={0.45}
+            />
+          </mesh>
 
-        {/* Precision Cyan Wireframe Cage */}
-        <mesh scale={1.18}>
-          <icosahedronGeometry args={[1.02, 1]} />
-          <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.38} />
-        </mesh>
+          {/* Subtle Outer Wireframe Meridian Cage */}
+          <mesh scale={1.12}>
+            <icosahedronGeometry args={[0.92, 1]} />
+            <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.24} />
+          </mesh>
+
+          {/* Front Brandयात्रा Medallion Crest */}
+          <mesh position={[0, 0, 1.02]}>
+            <circleGeometry args={[0.32, 32]} />
+            <meshStandardMaterial
+              map={logoTex}
+              transparent
+              roughness={0.2}
+              metalness={0.1}
+            />
+          </mesh>
+        </group>
       </Float>
 
-      {/* Orbital Rings */}
-      <mesh ref={ringARef} rotation={[Math.PI / 2.6, 0.22, 0.3]}>
-        <torusGeometry args={[1.65, 0.013, 14, 140]} />
+      {/* Orbital Precision Rings */}
+      <mesh ref={ringARef} rotation={[Math.PI / 2.5, 0.22, 0.25]}>
+        <torusGeometry args={[1.68, 0.014, 16, 140]} />
         <meshStandardMaterial
           color="#38bdf8"
           emissive="#38bdf8"
-          emissiveIntensity={0.55}
+          emissiveIntensity={0.45}
           metalness={0.8}
           roughness={0.2}
           transparent
-          opacity={0.82}
+          opacity={0.72}
         />
       </mesh>
 
-      <mesh ref={ringBRef} rotation={[-Math.PI / 3.1, -0.5, 0.25]}>
-        <torusGeometry args={[1.95, 0.01, 12, 140]} />
+      <mesh ref={ringBRef} rotation={[-Math.PI / 3.1, -0.45, 0.2]}>
+        <torusGeometry args={[2.02, 0.011, 14, 140]} />
         <meshStandardMaterial
-          color="#a78bfa"
+          color="#8b7cff"
           emissive="#7c6cff"
           emissiveIntensity={0.4}
           metalness={0.85}
           roughness={0.22}
           transparent
-          opacity={0.62}
+          opacity={0.58}
         />
       </mesh>
 
-      {/* Four Ecosystem Satellites */}
-      {SATELLITES.map((sat, idx) => (
-        <Float
-          key={idx}
-          speed={reducedMotion ? 0 : sat.speed}
-          floatIntensity={reducedMotion ? 0 : 0.35}
-        >
-          <mesh position={sat.position}>
-            <sphereGeometry args={[sat.size, 20, 20]} />
+      {/* Satellite 1: Textured Website Screen Card (Dashboard UI) */}
+      <Float speed={reducedMotion ? 0 : 1.4} floatIntensity={reducedMotion ? 0 : 0.28}>
+        <group position={[1.75, 0.58, 0.28]} rotation={[0.08, -0.35, 0.04]}>
+          <mesh>
+            <boxGeometry args={[1.08, 0.68, 0.04]} />
+            <meshStandardMaterial color="#181b33" metalness={0.85} roughness={0.25} />
+          </mesh>
+          <mesh position={[0, 0, 0.023]}>
+            <planeGeometry args={[1.0, 0.6]} />
             <meshStandardMaterial
-              color={sat.color}
-              emissive={sat.color}
-              emissiveIntensity={0.95}
-              roughness={0.2}
+              map={dashboardTex}
+              roughness={0.22}
+              emissive="#ffffff"
+              emissiveMap={dashboardTex}
+              emissiveIntensity={0.14}
             />
           </mesh>
-        </Float>
-      ))}
+        </group>
+      </Float>
+
+      {/* Satellite 2: Textured Mobile Experience Card (Mobile UI) */}
+      <Float speed={reducedMotion ? 0 : 1.6} floatIntensity={reducedMotion ? 0 : 0.3}>
+        <group position={[-1.65, -0.48, 0.42]} rotation={[-0.05, 0.36, -0.06]}>
+          <mesh>
+            <boxGeometry args={[0.52, 0.96, 0.04]} />
+            <meshStandardMaterial color="#14182e" metalness={0.88} roughness={0.22} />
+          </mesh>
+          <mesh position={[0, 0, 0.023]}>
+            <planeGeometry args={[0.46, 0.9]} />
+            <meshStandardMaterial
+              map={mobileTex}
+              roughness={0.2}
+              emissive="#ffffff"
+              emissiveMap={mobileTex}
+              emissiveIntensity={0.16}
+            />
+          </mesh>
+        </group>
+      </Float>
+
+      {/* Satellite 3: Textured SEO & Search Module */}
+      <Float speed={reducedMotion ? 0 : 1.3} floatIntensity={reducedMotion ? 0 : 0.26}>
+        <group position={[-1.12, 1.25, -0.25]} rotation={[0.12, 0.28, -0.05]}>
+          <mesh>
+            <boxGeometry args={[0.96, 0.6, 0.04]} />
+            <meshStandardMaterial color="#10172e" metalness={0.8} roughness={0.25} />
+          </mesh>
+          <mesh position={[0, 0, 0.023]}>
+            <planeGeometry args={[0.9, 0.54]} />
+            <meshStandardMaterial
+              map={seoTex}
+              roughness={0.22}
+              emissive="#22d3ee"
+              emissiveMap={seoTex}
+              emissiveIntensity={0.2}
+            />
+          </mesh>
+        </group>
+      </Float>
+
+      {/* Satellite 4: Textured AI Workflow Module */}
+      <Float speed={reducedMotion ? 0 : 1.5} floatIntensity={reducedMotion ? 0 : 0.25}>
+        <group position={[1.15, -1.12, -0.15]} rotation={[-0.1, -0.28, 0.06]}>
+          <mesh>
+            <boxGeometry args={[0.96, 0.6, 0.04]} />
+            <meshStandardMaterial color="#131632" metalness={0.8} roughness={0.25} />
+          </mesh>
+          <mesh position={[0, 0, 0.023]}>
+            <planeGeometry args={[0.9, 0.54]} />
+            <meshStandardMaterial
+              map={aiTex}
+              roughness={0.22}
+              emissive="#8b7cff"
+              emissiveMap={aiTex}
+              emissiveIntensity={0.22}
+            />
+          </mesh>
+        </group>
+      </Float>
     </group>
   );
 }
 
 const StaticWebGLFallback = () => (
-  <div className="relative h-full w-full flex items-center justify-center">
-    <div className="w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-primary/30 bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 flex items-center justify-center">
-      <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-secondary/40 bg-card/80 flex items-center justify-center">
-        <div className="w-4 h-4 rounded-full bg-primary shadow-[0_0_24px_hsl(var(--primary))]" />
+  <div className="relative h-full w-full flex items-center justify-center p-6">
+    <div className="relative w-full max-w-sm rounded-2xl border border-primary/30 bg-card/90 p-4 shadow-xl space-y-3">
+      <img
+        src="/dashboard_ui.png"
+        alt="Brand Yatra Digital Architecture"
+        className="w-full h-40 object-cover rounded-xl border border-border"
+      />
+      <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
+        <span>Web · Search · Brand · Automation</span>
+        <span className="text-secondary">Interactive Core</span>
       </div>
     </div>
   </div>
@@ -164,40 +435,40 @@ const GrowthEngine3D = () => {
   return (
     <div
       ref={containerRef}
-      className="h-full w-full"
-      aria-label="Interactive 3D Brand Yatra digital growth ecosystem"
+      className="h-full w-full cursor-grab active:cursor-grabbing"
+      aria-label="Interactive 3D Brand Yatra textured growth ecosystem"
     >
       {isInView ? (
         <StudioCanvasWrapper fallback={<StaticWebGLFallback />}>
           <Canvas
-            camera={{ position: [0, 0, isMobile ? 5.8 : 5.1], fov: 40 }}
+            camera={{ position: [0, 0.1, isMobile ? 6.1 : 5.35], fov: 40 }}
             dpr={isMobile ? [1, 1.25] : [1, 1.75]}
             gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
             style={{ background: "transparent" }}
           >
-            <ambientLight intensity={0.6} />
-            <pointLight position={[4, 4, 5]} intensity={20} color="#8b7cff" />
+            <ambientLight intensity={0.75} />
+            <directionalLight position={[5, 6, 6]} intensity={1.6} color="#ffffff" />
+            <pointLight position={[4, 4, 5]} intensity={18} color="#8b7cff" />
             <pointLight position={[-4, -3, 3]} intensity={14} color="#38bdf8" />
 
-            {/* Procedural Local Studio Environment Lighting (no external HDR network calls) */}
             <Environment resolution={128} frames={1}>
               <Lightformer
                 form="rect"
-                intensity={2.2}
+                intensity={2.4}
                 color="#a78bfa"
                 position={[4, 3, 4]}
                 scale={[6, 3, 1]}
               />
               <Lightformer
                 form="rect"
-                intensity={1.8}
+                intensity={2.0}
                 color="#38bdf8"
                 position={[-4, -2, 3]}
                 scale={[5, 2.5, 1]}
               />
               <Lightformer
                 form="circle"
-                intensity={1.5}
+                intensity={1.6}
                 color="#ffffff"
                 position={[0, 5, 0]}
                 scale={[4, 4, 1]}
@@ -207,22 +478,22 @@ const GrowthEngine3D = () => {
             <Suspense fallback={null}>
               {!reducedMotion && (
                 <Sparkles
-                  count={isMobile ? 22 : 55}
-                  scale={5.2}
-                  size={isMobile ? 1.4 : 1.9}
-                  speed={0.28}
-                  opacity={0.45}
+                  count={isMobile ? 18 : 42}
+                  scale={5.4}
+                  size={isMobile ? 1.3 : 1.7}
+                  speed={0.25}
+                  opacity={0.4}
                   color="#7dd3fc"
                 />
               )}
-              <OrbitalCore reducedMotion={reducedMotion} />
+              <OrbitalEcosystem reducedMotion={reducedMotion} />
             </Suspense>
 
             <OrbitControls
               enableZoom={false}
               enablePan={false}
               autoRotate={!reducedMotion}
-              autoRotateSpeed={0.35}
+              autoRotateSpeed={0.3}
             />
           </Canvas>
         </StudioCanvasWrapper>

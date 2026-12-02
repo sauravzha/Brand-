@@ -13,10 +13,10 @@ gsap.registerPlugin(ScrollTrigger);
 const GrowthEngine3D = lazy(() => import("./3d/GrowthEngine3D"));
 
 const ecosystemLegend = [
-  { label: "Websites", color: "bg-[#38bdf8]" },
-  { label: "Search Visibility", color: "bg-[#8b7cff]" },
-  { label: "Brand Marketing", color: "bg-[#2dd4bf]" },
-  { label: "AI Automation", color: "bg-[#c4b5fd]" },
+  { label: "Web & Mobile Screens", color: "bg-[#38bdf8]" },
+  { label: "SEO & Search", color: "bg-[#22d3ee]" },
+  { label: "AI Workflows", color: "bg-[#8b7cff]" },
+  { label: "Drag to Rotate 3D", color: "bg-foreground/70" },
 ];
 
 const HeroSection = () => {
