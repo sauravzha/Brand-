@@ -270,15 +270,17 @@ const ServicesSection = () => {
       : servicesList.filter((s) => s.category === selectedCategory);
 
   return (
-    <section id="services" className="py-20 sm:py-28 border-b border-border bg-background relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="services" className="relative isolate overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+      <div className="pointer-events-none absolute -right-40 top-24 h-[28rem] w-[28rem] rounded-full bg-[#675BFF]/10 blur-[110px]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-[22rem] w-[22rem] rounded-full bg-[#36CFFF]/[0.07] blur-[100px]" />
+      <div className="container relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
+          className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
         >
           <div className="space-y-3 max-w-2xl">
             <span className="studio-eyebrow">02 · Capabilities</span>
@@ -296,7 +298,7 @@ const ServicesSection = () => {
         </motion.div>
 
         {/* 4 Operating Principles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+        <div className="mb-14 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {operatingPrinciples.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
@@ -306,7 +308,7 @@ const ServicesSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="p-4 rounded-xl border border-border bg-card/60 hover:border-primary/40 transition-colors space-y-2"
+                className="group space-y-2 rounded-2xl border border-white/[0.08] bg-card/55 p-5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#8275FF]/45 hover:bg-card/80"
               >
                 <div className="flex items-center gap-2">
                   <Icon className="w-4 h-4 text-primary flex-shrink-0" />
@@ -357,7 +359,7 @@ const ServicesSection = () => {
         </div>
 
         {/* Services 3D Tilt Bento Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <motion.div layout className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:gap-6">
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service) => {
               const Icon = service.icon;
@@ -381,7 +383,7 @@ const ServicesSection = () => {
                         handleLearnMore(service.title);
                       }
                     }}
-                    className="group p-6 sm:p-7 h-full cursor-pointer"
+                    className="group relative h-full cursor-pointer overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-br from-card via-card to-[#15152B]/80 p-6 shadow-[0_18px_55px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8275FF]/45 hover:shadow-[0_24px_70px_rgba(64,54,160,0.18)] sm:p-7"
                   >
                     <div className="flex flex-col justify-between h-full">
                       <div className="space-y-5">
@@ -443,7 +445,7 @@ const ServicesSection = () => {
         </motion.div>
 
         {/* Closing Studio CTA Bar */}
-        <div className="mt-12 p-7 sm:p-10 rounded-2xl border border-border bg-card flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="mt-16 flex flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-gradient-to-br from-[#17172B] via-card to-[#101C2C] p-7 shadow-[0_24px_80px_rgba(0,0,0,0.2)] sm:p-10 lg:flex-row lg:items-center">
           <div className="space-y-2 max-w-xl">
             <span className="studio-eyebrow">Custom Scope</span>
             <h3 className="text-2xl sm:text-3xl font-bold font-display text-foreground">
